@@ -352,7 +352,7 @@ window-rule {
 window-rule {
     match at-startup=true app-id="^vesktop$"
     open-on-workspace "B3"
-    default-column-width { proportion 0.8; }
+    open-maximized true
 }
 window-rule {
     match at-startup=true app-id="^codium$"

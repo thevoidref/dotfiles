@@ -3,6 +3,7 @@
 firefox \
     "https://mail.proton.me/u/2/" \
     "https://mail.proton.me/u/4/" \
+    "https://mail.google.com/mail/u/0/" \
     "https://mail.google.com/mail/u/1/" \
     "https://ksuite.infomaniak.com/mail/" \
     "https://leboncoin.fr" &
@@ -12,8 +13,6 @@ firefox \
     "https://chatgpt.com" \
     "https://claude.ai/new" &
 
-foot --app-id=cmatrix -e cmatrix &
-sleep 0.3
 foot --app-id=btop -e btop &
 vesktop &
 codium ~/.dotfiles &
@@ -21,6 +20,6 @@ codium ~/Code/Nixos/main &
 thunar ~/Music/Stream/ &
 tauon &
 
-sleep 3  # Avoid app taking focus
+sleep 5  # Avoid app taking focus
 niri msg action focus-workspace B2
 niri msg action focus-workspace A2
