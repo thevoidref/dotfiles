@@ -1,0 +1,23 @@
+spawn-at-startup "~/.dotfiles/scripts/niri-startup-laptop.sh"
+
+output "eDP-1" {
+    scale 1.25
+    focus-at-startup
+}
+
+workspace "L1"
+workspace "L2"
+workspace "L3"
+
+window-rule {
+    match at-startup=true app-id="^firefox$"
+    open-on-workspace "L1"
+}
+window-rule {
+    match at-startup=true app-id="^codium$"
+    open-on-workspace "L2"
+}
+window-rule {
+    match at-startup=true app-id="^btop$"
+    open-on-workspace "L3"
+}

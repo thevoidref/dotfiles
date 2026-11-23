@@ -5,7 +5,6 @@ prefer-no-csd
 
 spawn-at-startup "noctalia"
 spawn-at-startup "~/.dotfiles/scripts/niri-floating_popup_daemon.sh"
-spawn-at-startup "~/.dotfiles/scripts/niri-startup-desktop.sh"
 
 cursor {
     xcursor-theme "Capitaine Cursors (Nord) - White"
@@ -20,6 +19,10 @@ environment {
 
 hotkey-overlay {
     skip-at-startup
+}
+
+switch-events {
+    lid-close { spawn "noctalia" "msg" "session" "lock"; }
 }
 
 
@@ -39,50 +42,6 @@ input {
         tap
         natural-scroll
     }
-}
-
-output "DP-1" {
-    mode "2560x1440@143.999"
-    position x=1920 y=0
-    scale 1
-
-    focus-at-startup
-
-    hot-corners {
-        top-right
-    }
-}
-
-output "DP-2" {
-    mode "1920x1080@143.981"
-    position x=0 y=0
-    scale 1
-
-    hot-corners {
-        top-left
-    }
-}
-
-// https://niri-wm.github.io/niri/Configuration%3A-Named-Workspaces.html
-
-workspace "A1" {
-    open-on-output "DP-1"
-}
-workspace "A2" {
-    open-on-output "DP-1"
-}
-workspace "A3" {
-    open-on-output "DP-1"
-}
-
-workspace "B1" {
-    open-on-output "DP-2"
-}
-workspace "B2" {
-    open-on-output "DP-2"
-}
-workspace "B3" {
-    open-on-output "DP-2"
 }
 
 // https://niri-wm.github.io/niri/Configuration:-Layout
@@ -158,16 +117,6 @@ window-rule {
     match title=r#"(?i)obsproject"#
 
     block-out-from "screen-capture"
-}
-
-window-rule {
-    match app-id="^firefox-pro$"
-    open-on-output "DP-1"
-}
-
-window-rule {
-    match app-id="^firefox$"
-    open-on-output "DP-2"
 }
 
 // https://niri-wm.github.io/niri/Configuration%3A-Key-Bindings.html
@@ -334,45 +283,20 @@ binds {
     Mod+Ctrl+C                                          { center-visible-columns; }
 }
 
-// Startup placement (only windows opened in niri's first 60s)
-window-rule {
-    match at-startup=true app-id="^firefox$"
-    open-on-workspace "B1"
-}
-window-rule {
-    match at-startup=true app-id="^cmatrix$"
-    open-on-workspace "B2"
-    default-column-width { proportion 0.25; }
-}
-window-rule {
-    match at-startup=true app-id="^btop$"
-    open-on-workspace "B2"
-    default-column-width { proportion 0.5; }
-}
-window-rule {
-    match at-startup=true app-id="^vesktop$"
-    open-on-workspace "B3"
-    open-maximized true
-}
-window-rule {
-    match at-startup=true app-id="^codium$"
-    open-on-workspace "A2"
-}
-window-rule {
-    match at-startup=true app-id="(?i)^(thunar|tauon)"
-    open-on-workspace "A3"
-}
-
 include "./noctalia.kdl"
 
 // Place the regular wallpaper on the backdrop.
+
 layer-rule {
   match namespace="^noctalia-wallpaper"
   place-within-backdrop true
 }
+
 layer-rule {
     match namespace="^noctalia-"
     background-effect {
         blur false
     }
 }
+
+include "host.kdl"

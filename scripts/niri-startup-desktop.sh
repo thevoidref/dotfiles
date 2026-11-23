@@ -9,6 +9,7 @@ firefox \
     "https://leboncoin.fr" &
 sleep 1  # let firefox own the profile before the 2nd window
 firefox \
+    "https://healthchecks.io/" \
     "https://chat.qwen.ai" \
     "https://chatgpt.com" \
     "https://claude.ai/new" &
