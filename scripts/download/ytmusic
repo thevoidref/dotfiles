@@ -20,6 +20,10 @@
 #
 # Exemples (chaque bloc : titre YouTube -> fichier obtenu) :
 #
+#   0. Playlist d'un artiste, pas un album (-a sans -A)   "Unroyal songs"
+#      ytmusic -g Pop-Rock -a Unroyal "URL"
+#      -> ~/Music/Pop-Rock/Unroyal/<titre>.opus
+#
 #   1. Son seul : avec -a -> dossier artiste, sinon -> Divers
 #      ytmusic -g Metal -a "Hippotraktor" -t "Annihilist" "https://youtu.be/xxxx"
 #      -> ~/Music/Metal/Hippotraktor/Annihilist.opus
@@ -29,7 +33,7 @@
 #      -> ~/Music/Metal/Divers/<chaîne> - <titre>.opus
 #
 #   2. Playlist, préfixe à retirer        "Loop Hero - Cosmic Temperance"
-#      ytmusic -g Games -a "blinch" -s "Loop Hero - " "URL"
+#      ytmusic -g Games -a "blinch" -A "Loop Hero OST" -s "Loop Hero - " "URL"
 #      -> ~/Music/Games/blinch/Loop Hero OST/Cosmic Temperance.opus
 #
 #   3. Playlist, suffixe à couper, numérotée
@@ -126,21 +130,30 @@ ART=""; [[ -n $ARTIST && -z $NOART ]] && ART="%(artist)s/"
 if [[ $URL == *"list="* ]]; then
   # Playlist = album
   args+=(--yes-playlist)
+  # Album : -A, sinon nom de la playlist ; mais -a sans -A = simple collection
+  # de l'artiste -> pas d'album (évite "Unroyal/Unroyal songs/")
+  NOALBUM=""
   if [[ -n $ALBUM ]]; then
     args+=(--parse-metadata "$(lit "$ALBUM"):%(album)s")
+  elif [[ -n $ARTIST ]]; then
+    NOALBUM=1
   else
     args+=(--parse-metadata "playlist_title:%(album)s")
   fi
-  args+=(
-    --parse-metadata "playlist_index:%(track_number)s"
-    --parse-metadata "%(artist,uploader)s:%(album_artist)s"
-  )
+  [[ -z $NOALBUM ]] && args+=(--parse-metadata "playlist_index:%(track_number)s")
+  args+=(--parse-metadata "%(artist,uploader)s:%(album_artist)s")
   if [[ -n $DISC ]]; then
     args+=(--parse-metadata 'title:(?i)^.*?disc\s*(?P<disc_number>\d+)\W*track\s*(?P<track_number>\d+)\s*-\s*(?P<title>.+)$')
     if [[ -n $INDEX ]]; then INDEX="%(disc_number)s-%(track_number)s - "; fi
   fi
-  # ARTISTE/ALBUM/ (ou ALBUM/ sans -a ou avec -N)
-  args+=(-o "$OUT/$ART%(album)s/$INDEX%(title)s.%(ext)s")
+  # ARTISTE/ALBUM/ (ou ALBUM/ sans -a ou avec -N) ; -a sans -A -> ARTISTE/Titre
+  if [[ -z $NOALBUM ]]; then
+    args+=(-o "$OUT/$ART%(album)s/$INDEX%(title)s.%(ext)s")
+  elif [[ -n $ART ]]; then
+    args+=(-o "$OUT/$ART%(title)s.%(ext)s")
+  else
+    args+=(-o "$OUT/Divers/%(artist)s - %(title)s.%(ext)s")
+  fi
 else
   # Son seul : -A      -> [ARTISTE/]ALBUM/Titre (album = titre -> pas de sous-dossier)
   #            -a seul -> ARTISTE/Titre
