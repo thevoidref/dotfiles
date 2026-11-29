@@ -16,7 +16,6 @@ abbr -a g   git
 abbr -a dotfiles 'cd ~/.dotfiles'
 abbr -a cdnix    'cd ~/Code/Nixos'
 abbr -a nixsw    'sudo nixos-rebuild switch --flake /etc/nixos#north-desktop'
-abbr -a ytdl     'cd ~/Projects/Ytdl && ./ytdl.sh'
 abbr -a dofmulti 'cd ~/Code/Games/Dofus && nix-shell'
 
 zoxide init fish | source

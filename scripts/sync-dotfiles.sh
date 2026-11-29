@@ -13,6 +13,7 @@ while IFS= read -r -d '' src; do
   rel="${src#"$DOTFILES"/}"
   dst="$HOME/$rel"
   mkdir -p "$(dirname "$dst")"
+  [[ -e "$dst" && ! -L "$dst" ]] && mv "$dst" "$dst.bak" && echo "  backup: $rel.bak"
   ln -sfn "$src" "$dst"
   echo "  linked: $rel"
   count=$((count + 1))
@@ -25,7 +26,10 @@ done < <(find "$DOTFILES" -type f \
   -print0)
 
 # Purge: dead links to dotfiles, then empty dirs in .config
-find "$CONFIG" -xtype l -lname "$DOTFILES/*" -print -delete | sed 's/^/  removed link: /'
-find "$CONFIG" -mindepth 1 -type d -empty -print -delete | sed 's/^/  removed dir: /'
+find "$HOME" -maxdepth 1 -xtype l -lname "$DOTFILES/*" -print -delete | sed 's/^/  removed link: /'
+find "$CONFIG" -xtype l -lname "$DOTFILES/*" -print0 | while IFS= read -r -d '' l; do
+  rm "$l"; echo "  removed link: ${l#"$HOME"/}"
+  rmdir -p --ignore-fail-on-non-empty "$(dirname "$l")" 2>/dev/null || true
+done
 
 echo "Done. $count files linked."

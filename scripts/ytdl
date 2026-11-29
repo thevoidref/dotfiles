@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+
+ytmusic -g "Tribe" -a Delikatess -t "Amazon Live Psychoquake" "https://soundcloud.com/delikatess-1/amazone-live-psychoquake"

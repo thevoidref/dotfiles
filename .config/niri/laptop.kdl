@@ -1,7 +1,7 @@
 spawn-at-startup "~/.dotfiles/scripts/niri-startup-laptop.sh"
 
 output "eDP-1" {
-    scale 1.25
+    scale 1
     focus-at-startup
 }
 

@@ -1,0 +1,79 @@
+#!/usr/bin/env nix-shell
+#!nix-shell -i bash -p ffmpeg imagemagick
+# Usage: compress <format> [source] [destination]
+#   format : jpg | webp | avif | png | mp4 | webm
+#   source : dossier ou fichier (défaut: .)
+#   dest   : dossier de sortie (défaut: ./compressed, créé si absent)
+set -euo pipefail
+
+FMT="${1:-}"
+SRC="${2:-.}"
+DST="${3:-./compressed}"
+
+# Réglages (surchargeables: QUALITY=70 MAXPX=1280 compress webp)
+QUALITY="${QUALITY:-80}"   # images 1-100
+MAXPX="${MAXPX:-1920}"     # côté max des images
+CRF="${CRF:-}"             # vidéo: plus haut = plus léger
+MAXH="${MAXH:-1080}"       # hauteur max vidéo
+
+IMG_IN="jpg|jpeg|png|webp|avif|heic|tif|tiff|bmp"
+VID_IN="mp4|mov|mkv|webm|avi|m4v"
+
+usage() { sed -n '3,6p' "$0" | sed 's/^# \{0,1\}//'; exit 1; }
+
+case "$FMT" in
+  jpg|jpeg|webp|avif|png) KIND=img ;;
+  mp4|webm)               KIND=vid ;;
+  *) usage ;;
+esac
+[ "$FMT" = jpeg ] && FMT=jpg
+
+[ -e "$SRC" ] || { echo "Source introuvable: $SRC" >&2; exit 1; }
+mkdir -p "$DST"
+DST_ABS="$(cd "$DST" && pwd)"
+
+img() {
+  local opts=(-auto-orient -resize "${MAXPX}x${MAXPX}>" -strip -quality "$QUALITY")
+  [ "$FMT" = jpg ] && opts+=(-sampling-factor 4:2:0 -interlace JPEG)
+  magick "$1" "${opts[@]}" "$2"
+}
+
+vid() {
+  local scale="scale=-2:min(${MAXH}\,ih)"
+  if [ "$FMT" = mp4 ]; then
+    ffmpeg -nostdin -loglevel error -stats -y -i "$1" -vf "$scale" \
+      -c:v libx264 -crf "${CRF:-26}" -preset slow \
+      -c:a aac -b:a 128k -movflags +faststart "$2"
+  else
+    ffmpeg -nostdin -loglevel error -stats -y -i "$1" -vf "$scale" \
+      -c:v libvpx-vp9 -crf "${CRF:-33}" -b:v 0 -row-mt 1 \
+      -c:a libopus -b:a 96k "$2"
+  fi
+}
+
+if [ "$KIND" = img ]; then IN="$IMG_IN"; else IN="$VID_IN"; fi
+
+if [ -f "$SRC" ]; then
+  files=("$SRC")
+else
+  mapfile -t files < <(find "$SRC" -maxdepth 1 -type f -regextype posix-extended \
+    -iregex ".*\.($IN)$" | sort)
+fi
+
+[ ${#files[@]} -eq 0 ] && { echo "Aucun fichier compatible dans $SRC"; exit 0; }
+
+before=0; after=0
+for f in "${files[@]}"; do
+  # ne pas retraiter la sortie si dest est dans source
+  [ "$(cd "$(dirname "$f")" && pwd)" = "$DST_ABS" ] && continue
+  base="$(basename "${f%.*}")"
+  out="$DST_ABS/$base.$FMT"
+  echo "→ $(basename "$f")"
+  if [ "$KIND" = img ]; then img "$f" "$out"; else vid "$f" "$out"; fi
+  b=$(stat -c%s "$f"); a=$(stat -c%s "$out")
+  before=$((before + b)); after=$((after + a))
+  printf "  %s → %s\n" "$(numfmt --to=iec "$b")" "$(numfmt --to=iec "$a")"
+done
+
+printf "Total: %s → %s (%s)\n" "$(numfmt --to=iec "$before")" \
+  "$(numfmt --to=iec "$after")" "$DST"

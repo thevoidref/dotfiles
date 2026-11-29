@@ -1,0 +1,140 @@
+#!/usr/bin/env bash
+# ytmusic — télécharge son ou playlist YouTube en opus + métadonnées propres
+#
+# Usage : ytmusic [options] URL
+#   -a ARTIST   artiste (défaut : uploader YouTube)
+#   -A ALBUM    album (défaut : nom de la playlist)
+#   -t TITLE    titre (son seul uniquement)
+#   -s PREFIX   retire ce préfixe des titres, ex : "Loop Hero - "
+#   -S SUFFIX   coupe le titre à partir de ce texte, ex : " (FINAL FANTASY X"
+#   -o DIR      dossier racine (défaut : ~/Music)
+#   -g GENRE    style : tag genre + dossier ~/Music/GENRE, ex : "Metal"
+#   -d          titres "...Disc1 - Track22 - Titre" -> disque/piste + titre propre
+#   -c BROWSER  utilise les cookies du navigateur (firefox, chromium, brave...) si "not a bot"
+#   -n          numérote les pistes (playlist) : "01 - Titre"
+#   -h          aide
+#
+# Exemples (chaque bloc : titre YouTube -> fichier obtenu) :
+#
+#   1. Son seul : avec -a -> dossier artiste, sinon -> Divers
+#      ytmusic -g Metal -a "Hippotraktor" -t "Annihilist" "https://youtu.be/xxxx"
+#      -> ~/Music/Metal/Hippotraktor/Annihilist.opus
+#      ... -A "Stasis" -> ~/Music/Metal/Hippotraktor/Stasis/Annihilist.opus
+#      ... -A "Annihilist" (single) -> ~/Music/Metal/Hippotraktor/Annihilist.opus
+#      ytmusic -g Metal "https://youtu.be/xxxx"
+#      -> ~/Music/Metal/Divers/<chaîne> - <titre>.opus
+#
+#   2. Playlist, préfixe à retirer        "Loop Hero - Cosmic Temperance"
+#      ytmusic -g Games -a "blinch" -s "Loop Hero - " "URL"
+#      -> ~/Music/Games/Loop Hero OST/Cosmic Temperance.opus
+#
+#   3. Playlist, suffixe à couper, numérotée
+#                       "Zanarkand (FINAL FANTASY X Original Soundtrack)【Audio】"
+#      ytmusic -g Games -n -a "Nobuo Uematsu" -A "Final Fantasy X" -S " (FINAL FANTASY X" "URL"
+#      -> ~/Music/Games/Final Fantasy X/01 - Zanarkand.opus
+#
+#   4. Playlist multi-disques    "Dragon Quest VIII OST - Disc1 - Track22 - Overcome Painful Times"
+#      ytmusic -g Games -n -d -a "Koichi Sugiyama" -A "Dragon Quest VIII" "URL"
+#      -> ~/Music/Games/Dragon Quest VIII/1-22 - Overcome Painful Times.opus
+#
+#   5. Sous-dossier par jeu + suffixe     "Night Fae Covenant - Music & Ambience | World of..."
+#      ytmusic -g "Games/World of Warcraft" -A Shadowlands -S " - Music" "URL"
+#      -> ~/Music/Games/World of Warcraft/Shadowlands/Night Fae Covenant.opus
+#
+#   6. Album d'un groupe, autre dossier racine
+#      ytmusic -o /mnt/data/Music -g Stoner -a "Kyuss" -A "Welcome to Sky Valley" "URL"
+#      -> /mnt/data/Music/Stoner/Welcome to Sky Valley/<titre>.opus
+#
+# Notes :
+#   - toujours mettre l'URL entre guillemets (zsh + "?")
+#   - déjà téléchargé = sauté ; pour refaire : rm <dossier>/.archive.txt
+#   - "Sign in to confirm you're not a bot" -> ajoute -c firefox
+#   - yt-dlp à jour : ./yt-dlp -U
+
+set -euo pipefail
+
+ARTIST="" ALBUM="" TITLE="" PREFIX="" SUFFIX="" INDEX="" DISC="" GENRE="" BROWSER=""
+OUT="$HOME/Music"
+
+usage() { sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
+
+while getopts "a:A:t:s:S:o:g:c:ndh" opt; do
+  case $opt in
+    a) ARTIST=$OPTARG ;;
+    A) ALBUM=$OPTARG ;;
+    t) TITLE=$OPTARG ;;
+    s) PREFIX=$OPTARG ;;
+    S) SUFFIX=$OPTARG ;;
+    o) OUT=$OPTARG ;;
+    g) GENRE=$OPTARG ;;
+    c) BROWSER=$OPTARG ;;
+    n) INDEX="%(playlist_index)02d - " ;;
+    d) DISC=1 ;;
+    h) usage ;;
+    *) usage 1 ;;
+  esac
+done
+shift $((OPTIND - 1))
+URL=${1:-}; [[ -z $URL ]] && usage 1
+OUT="${OUT/#\~/$HOME}"   # "~/..." entre guillemets -> chemin réel
+[[ -n $GENRE ]] && OUT="$OUT/$GENRE"
+
+# yt-dlp à côté du script (à jour via: yt-dlp -U)
+YTDLP="$(dirname "$(readlink -f "$0")")/yt-dlp"
+[[ -x $YTDLP ]] || { echo "yt-dlp introuvable : $YTDLP" >&2; exit 1; }
+
+args=(
+  --extract-audio --audio-format opus --audio-quality 0
+  --embed-metadata --embed-thumbnail --convert-thumbnails jpg
+  --concurrent-fragments 16 --retries 10 --fragment-retries 10
+  --ignore-errors --no-overwrites
+  --download-archive "$OUT/.archive.txt"   # relance = ne retélécharge pas
+)
+
+# texte littéral -> regex (échappe ( ) [ ] . etc.)
+# valeur fixe -> template yt-dlp (sinon un mot seul, ex "Shadowlands", est lu comme un nom de champ)
+lit() { printf '%%(id&)s%s' "${1//%/%%}"; }
+esc() { printf '%s' "$1" | sed 's/[][\\.*^$+?(){}|]/\\&/g'; }
+[[ -n $PREFIX ]] && args+=(--replace-in-metadata title "^$(esc "$PREFIX")" "")
+[[ -n $SUFFIX ]] && args+=(--replace-in-metadata title "$(esc "$SUFFIX").*$" "")
+[[ -n $ARTIST ]] && args+=(--parse-metadata "$(lit "$ARTIST"):%(artist)s")
+[[ -n $TITLE  ]] && args+=(--parse-metadata "$(lit "$TITLE"):%(title)s")
+[[ -n $BROWSER ]] && args+=(--cookies-from-browser "$BROWSER")
+[[ -n $GENRE  ]] && args+=(--parse-metadata "$(lit "$GENRE"):%(genre)s")
+
+if [[ $URL == *"list="* ]]; then
+  # Playlist : dossier = album
+  args+=(--yes-playlist)
+  if [[ -n $ALBUM ]]; then
+    args+=(--parse-metadata "$(lit "$ALBUM"):%(album)s")
+  else
+    args+=(--parse-metadata "playlist_title:%(album)s")
+  fi
+  args+=(
+    --parse-metadata "playlist_index:%(track_number)s"
+    --parse-metadata "%(artist,uploader)s:%(album_artist)s"
+  )
+  if [[ -n $DISC ]]; then
+    args+=(--parse-metadata 'title:(?i)^.*?disc\s*(?P<disc_number>\d+)\W*track\s*(?P<track_number>\d+)\s*-\s*(?P<title>.+)$')
+    if [[ -n $INDEX ]]; then INDEX="%(disc_number)s-%(track_number)s - "; fi
+  fi
+  args+=(
+    -o "$OUT/%(album)s/$INDEX%(title)s.%(ext)s"
+  )
+else
+  # Son seul : -a -A -> ARTISTE/ALBUM/Titre (album = titre -> pas de sous-dossier)
+  #           -a    -> ARTISTE/Titre, sinon -> Divers/Uploader - Titre
+  args+=(--no-playlist)
+  [[ -n $ALBUM ]] && args+=(--parse-metadata "$(lit "$ALBUM"):%(album)s")
+  if [[ -n $ARTIST && -n $ALBUM && $ALBUM != "$TITLE" ]]; then
+    args+=(-o "$OUT/%(artist)s/%(album)s/%(title)s.%(ext)s")
+  elif [[ -n $ARTIST ]]; then
+    args+=(-o "$OUT/%(artist)s/%(title)s.%(ext)s")
+  else
+    args+=(-o "$OUT/Divers/%(uploader)s - %(title)s.%(ext)s")
+  fi
+fi
+
+mkdir -p "$OUT"
+"$YTDLP" "${args[@]}" "$URL"
+echo "Terminé → $OUT"
