@@ -1,4 +1,4 @@
-spawn-at-startup "~/.dotfiles/scripts/niri-startup-laptop.sh"
+spawn-at-startup "~/.dotfiles/scripts/startup/niri-startup-laptop.sh"
 
 output "eDP-1" {
     scale 1

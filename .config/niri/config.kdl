@@ -4,7 +4,7 @@ screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 prefer-no-csd
 
 spawn-at-startup "noctalia"
-spawn-at-startup "~/.dotfiles/scripts/niri-floating_popup_daemon.sh"
+spawn-at-startup "~/.dotfiles/scripts/startup/niri-floating-popup-daemon.sh"
 
 cursor {
     xcursor-theme "Capitaine Cursors (Nord) - White"

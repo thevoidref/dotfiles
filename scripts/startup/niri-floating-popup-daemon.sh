@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# niri-floating_popup_daemon.sh — float popups whose title is set after open
+# niri-floating-popup-daemon.sh — float popups whose title is set after open
 set -euo pipefail
 
 # Single instance

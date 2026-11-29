@@ -281,8 +281,8 @@ background_padding = 16.0
 
 # ── Hooks ─────────────────────────────────────────────────────
 [hooks]
-colors_changed     = "bash ~/.dotfiles/scripts/starship-palette.sh"
-theme_mode_changed = "bash ~/.dotfiles/scripts/starship-palette.sh"
+colors_changed     = "bash ~/.dotfiles/scripts/theme/starship-palette.sh"
+theme_mode_changed = "bash ~/.dotfiles/scripts/theme/starship-palette.sh"
 
 # ── Bar ───────────────────────────────────────────────────────
 # Îlots flottants : 15 capsules → 7. Fond sombre fumé, icônes teal.

@@ -3,7 +3,7 @@
 # Usage: install.sh <name> [folder]   e.g. install.sh hp  ->  hosts/hp-laptop
 #   nix-shell -p git
 #   git clone https://github.com/thevoidref/dotfiles.git ~/.dotfiles
-#   ~/.dotfiles/scripts/install.sh hp
+#   ~/.dotfiles/scripts/system/install.sh hp
 set -euo pipefail
 
 die() { echo "ERR: $*" >&2; exit 1; }
@@ -20,7 +20,7 @@ NIXOPT=(--option experimental-features 'nix-command flakes')
 sudo -v  # ask password once, up front
 
 # 0. Dotfiles first: ~/.config filled before anything else
-"$DOTFILES/scripts/sync-dotfiles.sh"
+"$DOTFILES/scripts/system/sync-dotfiles.sh"
 
 # Type: battery = laptop
 if compgen -G "/sys/class/power_supply/BAT*" >/dev/null; then host=laptop; else host=desktop; fi
