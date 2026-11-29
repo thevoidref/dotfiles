@@ -11,6 +11,10 @@
 #   -g GENRE    style : tag genre + dossier ~/Music/GENRE, ex : "Metal"
 #   -d          titres "...Disc1 - Track22 - Titre" -> disque/piste + titre propre
 #   -c BROWSER  utilise les cookies du navigateur (firefox, chromium, brave...) si "not a bot"
+#   -C          album complet en 1 vidéo : découpe selon les timestamps
+#   -q          pochette carrée (coupe les bandes noires d'une miniature 16:9)
+#   -f          force : retélécharge et écrase (ignore l'archive)
+#   -N          pas de dossier artiste (direct ALBUM/, sinon Divers/)
 #   -n          numérote les pistes (playlist) : "01 - Titre"
 #   -h          aide
 #
@@ -26,39 +30,44 @@
 #
 #   2. Playlist, préfixe à retirer        "Loop Hero - Cosmic Temperance"
 #      ytmusic -g Games -a "blinch" -s "Loop Hero - " "URL"
-#      -> ~/Music/Games/Loop Hero OST/Cosmic Temperance.opus
+#      -> ~/Music/Games/blinch/Loop Hero OST/Cosmic Temperance.opus
 #
 #   3. Playlist, suffixe à couper, numérotée
 #                       "Zanarkand (FINAL FANTASY X Original Soundtrack)【Audio】"
 #      ytmusic -g Games -n -a "Nobuo Uematsu" -A "Final Fantasy X" -S " (FINAL FANTASY X" "URL"
-#      -> ~/Music/Games/Final Fantasy X/01 - Zanarkand.opus
+#      -> ~/Music/Games/Nobuo Uematsu/Final Fantasy X/01 - Zanarkand.opus
 #
 #   4. Playlist multi-disques    "Dragon Quest VIII OST - Disc1 - Track22 - Overcome Painful Times"
 #      ytmusic -g Games -n -d -a "Koichi Sugiyama" -A "Dragon Quest VIII" "URL"
-#      -> ~/Music/Games/Dragon Quest VIII/1-22 - Overcome Painful Times.opus
+#      -> ~/Music/Games/Koichi Sugiyama/Dragon Quest VIII/1-22 - Overcome Painful Times.opus
 #
-#   5. Sous-dossier par jeu + suffixe     "Night Fae Covenant - Music & Ambience | World of..."
-#      ytmusic -g "Games/World of Warcraft" -A Shadowlands -S " - Music" "URL"
+#   5. Artiste = jeu + suffixe            "Night Fae Covenant - Music & Ambience | World of..."
+#      ytmusic -g Games -a "World of Warcraft" -A Shadowlands -S " - Music" "URL"
 #      -> ~/Music/Games/World of Warcraft/Shadowlands/Night Fae Covenant.opus
 #
 #   6. Album d'un groupe, autre dossier racine
 #      ytmusic -o /mnt/data/Music -g Stoner -a "Kyuss" -A "Welcome to Sky Valley" "URL"
-#      -> /mnt/data/Music/Stoner/Welcome to Sky Valley/<titre>.opus
+#      -> /mnt/data/Music/Stoner/Kyuss/Welcome to Sky Valley/<titre>.opus
+#
+#   7. Album complet en 1 vidéo, avec timestamps   "Black Sky Giant - Planet Terror (Full Album)"
+#      ytmusic -C -q -g Stoner -a "Black Sky Giant" -A "Planet Terror" "https://youtu.be/xxxx"
+#      -> ~/Music/Stoner/Black Sky Giant/Planet Terror/01 - Planet Terror.opus
+#                                                    02 - Asteroid Hermit.opus ...
 #
 # Notes :
 #   - toujours mettre l'URL entre guillemets (zsh + "?")
-#   - déjà téléchargé = sauté ; pour refaire : rm <dossier>/.archive.txt
+#   - déjà téléchargé = sauté ; pour refaire : -f
 #   - "Sign in to confirm you're not a bot" -> ajoute -c firefox
 #   - yt-dlp à jour : ./yt-dlp -U
 
 set -euo pipefail
 
-ARTIST="" ALBUM="" TITLE="" PREFIX="" SUFFIX="" INDEX="" DISC="" GENRE="" BROWSER=""
+ARTIST="" ALBUM="" TITLE="" PREFIX="" SUFFIX="" INDEX="" DISC="" GENRE="" BROWSER="" CHAPTERS="" SQUARE="" FORCE="" NOART=""
 OUT="$HOME/Music"
 
 usage() { sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
 
-while getopts "a:A:t:s:S:o:g:c:ndh" opt; do
+while getopts "a:A:t:s:S:o:g:c:CqfNndh" opt; do
   case $opt in
     a) ARTIST=$OPTARG ;;
     A) ALBUM=$OPTARG ;;
@@ -68,6 +77,10 @@ while getopts "a:A:t:s:S:o:g:c:ndh" opt; do
     o) OUT=$OPTARG ;;
     g) GENRE=$OPTARG ;;
     c) BROWSER=$OPTARG ;;
+    C) CHAPTERS=1 ;;
+    q) SQUARE=1 ;;
+    f) FORCE=1 ;;
+    N) NOART=1 ;;
     n) INDEX="%(playlist_index)02d - " ;;
     d) DISC=1 ;;
     h) usage ;;
@@ -85,11 +98,16 @@ YTDLP="$(dirname "$(readlink -f "$0")")/yt-dlp"
 
 args=(
   --extract-audio --audio-format opus --audio-quality 0
-  --embed-metadata --embed-thumbnail --convert-thumbnails jpg
+  --embed-metadata --convert-thumbnails jpg
   --concurrent-fragments 16 --retries 10 --fragment-retries 10
-  --ignore-errors --no-overwrites
-  --download-archive "$OUT/.archive.txt"   # relance = ne retélécharge pas
+  --ignore-errors
 )
+# Archive = déjà téléchargé -> sauté. -f : ignore l'archive et écrase.
+if [[ -n $FORCE ]]; then
+  args+=(--force-overwrites)
+else
+  args+=(--no-overwrites --download-archive "$OUT/.archive.txt")
+fi
 
 # texte littéral -> regex (échappe ( ) [ ] . etc.)
 # valeur fixe -> template yt-dlp (sinon un mot seul, ex "Shadowlands", est lu comme un nom de champ)
@@ -102,8 +120,11 @@ esc() { printf '%s' "$1" | sed 's/[][\\.*^$+?(){}|]/\\&/g'; }
 [[ -n $BROWSER ]] && args+=(--cookies-from-browser "$BROWSER")
 [[ -n $GENRE  ]] && args+=(--parse-metadata "$(lit "$GENRE"):%(genre)s")
 
+# Dossier artiste : seulement avec -a, sauf -N
+ART=""; [[ -n $ARTIST && -z $NOART ]] && ART="%(artist)s/"
+
 if [[ $URL == *"list="* ]]; then
-  # Playlist : dossier = album
+  # Playlist = album
   args+=(--yes-playlist)
   if [[ -n $ALBUM ]]; then
     args+=(--parse-metadata "$(lit "$ALBUM"):%(album)s")
@@ -118,23 +139,73 @@ if [[ $URL == *"list="* ]]; then
     args+=(--parse-metadata 'title:(?i)^.*?disc\s*(?P<disc_number>\d+)\W*track\s*(?P<track_number>\d+)\s*-\s*(?P<title>.+)$')
     if [[ -n $INDEX ]]; then INDEX="%(disc_number)s-%(track_number)s - "; fi
   fi
-  args+=(
-    -o "$OUT/%(album)s/$INDEX%(title)s.%(ext)s"
-  )
+  # ARTISTE/ALBUM/ (ou ALBUM/ sans -a ou avec -N)
+  args+=(-o "$OUT/$ART%(album)s/$INDEX%(title)s.%(ext)s")
 else
-  # Son seul : -a -A -> ARTISTE/ALBUM/Titre (album = titre -> pas de sous-dossier)
-  #           -a    -> ARTISTE/Titre, sinon -> Divers/Uploader - Titre
+  # Son seul : -A      -> [ARTISTE/]ALBUM/Titre (album = titre -> pas de sous-dossier)
+  #            -a seul -> ARTISTE/Titre
+  #            sinon   -> Divers/Artiste - Titre
   args+=(--no-playlist)
   [[ -n $ALBUM ]] && args+=(--parse-metadata "$(lit "$ALBUM"):%(album)s")
-  if [[ -n $ARTIST && -n $ALBUM && $ALBUM != "$TITLE" ]]; then
-    args+=(-o "$OUT/%(artist)s/%(album)s/%(title)s.%(ext)s")
-  elif [[ -n $ARTIST ]]; then
-    args+=(-o "$OUT/%(artist)s/%(title)s.%(ext)s")
+  if [[ -n $CHAPTERS ]]; then
+    FULLS=$(mktemp)
+    # Album complet en 1 vidéo -> 1 fichier par chapitre (timestamps)
+    [[ -z $ALBUM ]] && args+=(--parse-metadata "title:%(album)s")
+    DIR="$OUT/%(album)s"; [[ -z $NOART ]] && DIR="$OUT/%(artist,uploader)s/%(album)s"
+    args+=(
+      --split-chapters
+      --write-thumbnail -o "thumbnail:$DIR/cover.%(ext)s"   # cover.jpg, intégrée après découpe
+      -o "$DIR/.full - %(id)s.%(ext)s"
+      -o "chapter:$DIR/%(section_number)02d - %(section_title)s.%(ext)s"
+      --exec "after_move:echo %(filepath)q >> $FULLS"       # fichier complet -> nettoyé après
+    )
+  elif [[ -n $ALBUM && $ALBUM != "$TITLE" ]]; then
+    args+=(-o "$OUT/$ART%(album)s/%(title)s.%(ext)s")
+  elif [[ -n $ART ]]; then
+    args+=(-o "$OUT/$ART%(title)s.%(ext)s")
   else
-    args+=(-o "$OUT/Divers/%(uploader)s - %(title)s.%(ext)s")
+    args+=(-o "$OUT/Divers/%(artist,uploader)s - %(title)s.%(ext)s")
   fi
 fi
 
+# -q : pochette carrée, coupe les bandes noires de la miniature 16:9
+[[ -n $SQUARE ]] && args+=(--ppa "ThumbnailsConvertor+ffmpeg_o:-c:v mjpeg -qmin 1 -qscale:v 1 -vf crop=\"'if(gt(ih,iw),iw,ih)':'if(gt(iw,ih),ih,iw)'\"")
+
+# Pochette intégrée au fichier, sauf en mode -C (ffmpeg ne sait pas découper avec)
+[[ -z $CHAPTERS ]] && args+=(--embed-thumbnail)
+
 mkdir -p "$OUT"
-"$YTDLP" "${args[@]}" "$URL"
+rc=0; "$YTDLP" "${args[@]}" "$URL" || rc=$?
+
+# Mode -C : supprime le fichier complet, nettoie "01 - 1. Titre" -> "01 - Titre",
+# écrit les tags titre + numéro de piste de chaque morceau
+if [[ -n $CHAPTERS && -s $FULLS ]]; then
+  while IFS= read -r full; do
+    d=$(dirname "$full"); rm -f "$full"
+    for f in "$d"/[0-9][0-9]\ -\ *.opus; do
+      [[ -e $f ]] || continue
+      n=$(basename "$f" .opus); num=${n%% - *}
+      t=$(sed -E 's/^[0-9]+[.)][[:space:]]*//' <<<"${n#* - }")
+      new="$d/$num - $t.opus"
+      ffmpeg -loglevel error -y -i "$f" -map 0:a -map_chapters -1 -c copy \
+        -metadata:s:a title="$t" -metadata:s:a track="$((10#$num))" "$d/.tmp.opus" \
+        && mv "$d/.tmp.opus" "$new" && { [[ $f == "$new" ]] || rm -f "$f"; }
+    done
+    # pochette dans chaque morceau (mutagen, comme yt-dlp)
+    [[ -f $d/cover.jpg ]] && { python3 - "$d/cover.jpg" "$d"/[0-9][0-9]\ -\ *.opus <<'PY' || echo "Pochette non intégrée (mutagen ?) — cover.jpg reste dans le dossier"; }
+import sys, base64
+from mutagen.oggopus import OggOpus
+from mutagen.flac import Picture
+pic = Picture(); pic.type = 3; pic.mime = "image/jpeg"
+pic.data = open(sys.argv[1], "rb").read()
+b64 = base64.b64encode(pic.write()).decode()
+for f in sys.argv[2:]:
+    a = OggOpus(f); a["METADATA_BLOCK_PICTURE"] = [b64]; a.save()
+PY
+    echo "Découpé → $d"
+  done < "$FULLS"
+fi
+[[ -n $CHAPTERS ]] && rm -f "$FULLS"
+
 echo "Terminé → $OUT"
+exit $rc

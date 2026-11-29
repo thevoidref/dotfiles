@@ -4,6 +4,7 @@ set -g fish_greeting
 fish_add_path $HOME/.dotfiles/scripts/system
 fish_add_path $HOME/.dotfiles/scripts/office
 fish_add_path $HOME/.dotfiles/scripts/theme
+fish_add_path $HOME/.dotfiles/scripts/download
 
 
 status is-interactive; or return
