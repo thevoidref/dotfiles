@@ -20,7 +20,6 @@ NIXOPT=(--option experimental-features 'nix-command flakes')
 sudo -v  # ask password once, up front
 
 # 0. Dotfiles first: ~/.config filled before anything else
-find "$DOTFILES/scripts" -type f -exec chmod +x {} +
 "$DOTFILES/scripts/sync-dotfiles.sh"
 
 # Type: battery = laptop
