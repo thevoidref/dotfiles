@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# cleantitles — nettoie les titres des .opus d'un dossier (sous-dossiers inclus)
+#   "01 - 1000mods - Loose - Official Audio Release" -> "01 - Loose"
+#   nom de fichier + tag TITLE ; numéro -> tag TRACKNUMBER
+#
+# Usage : cleantitles [-n] DOSSIER      (-n : simulation, ne modifie rien)
+#   cleantitles ~/Music/Stoner/1000mods
+#   cleantitles ~/Music                  (toute la bibliothèque)
+#
+# Artiste retiré du début du titre = tag ARTIST, sinon dossier artiste (Genre/ARTISTE/Album).
+# Dans un dossier Divers, le nom de fichier garde "Artiste - Titre" (seul le tag TITLE est nettoyé).
+
+DRY=""; [[ ${1:-} == -n ]] && { DRY=1; shift; }
+[[ -d ${1:-} ]] || { sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//'; exit 1; }
+
+DRY=$DRY python3 - "$1" <<'PY'
+import os, sys, re, pathlib
+from mutagen.oggopus import OggOpus
+dry = bool(os.environ.get("DRY"))
+TAGS = r"official|lyrics?|audio|video|visuali[sz]er|clip|release|hq|hd|4k|remaster(ed)?"
+
+def clean(t, artist):
+    if artist:                                                        # "1000mods - X" -> "X"
+        t = re.sub(rf"(?i)^\s*{re.escape(artist)}\s*[-–—:]\s*", "", t)
+    t = re.sub(r"(?i)[\(\[]\s*(official\s+)?live(\s+video)?\s*[\)\]]", "(Live)", t)
+    t = re.sub(rf"(?i)\s*[\(\[][^\)\]]*\b({TAGS})\b[^\)\]]*[\)\]]", "", t)   # (Official Audio Release)
+    t = re.sub(r"(?i)\s+[-–—]\s+(new\s+)?official\b.*$", "", t)                 # - Official Music Video
+    t = re.sub(r"\s*[|｜│].*$", "", t)                                          # | Napalm Records
+    return re.sub(r"\s+", " ", t).strip(" -–—")
+
+# yt-dlp remplace ? / : * " < > \ dans les noms de fichiers -> on les remet dans le tag
+UNSAFE = str.maketrans({"？": "?", "⧸": "/", "⧹": "\\", "：": ":", "＊": "*", "＂": '"', "＜": "<", "＞": ">"})
+
+root = pathlib.Path(sys.argv[1])
+num_re = re.compile(r"^(\d+(?:-\d+)?) - (.*)$")
+for f in sorted(root.rglob("*.opus")):
+    a = OggOpus(f)
+    artist = (a.get("artist") or [""])[0]
+    if not artist and len(f.relative_to(root).parts) >= 3:
+        artist = f.parent.parent.name
+    m = num_re.match(f.stem)
+    num, rest = (m.group(1), m.group(2)) if m else (None, f.stem)
+    t = clean(rest, artist)
+    if f.parent.name == "Divers" and artist:          # Divers garde "Artiste - Titre"
+        new = f.with_name(f"{artist} - {t}.opus")
+    else:
+        new = f.with_name(f"{num} - {t}.opus" if num else f"{t}.opus")
+    tag = t.translate(UNSAFE)
+    if new == f and (a.get("title") or [""])[0] == tag:
+        continue
+    print(f"{f.name}\n  -> {new.name}")
+    if dry: continue
+    a["TITLE"] = [tag]
+    if num and "-" not in num: a["TRACKNUMBER"] = [str(int(num))]
+    a.save()
+    if new != f:
+        if new.exists(): print("  SAUTÉ (existe déjà)")
+        else: f.rename(new)
+PY

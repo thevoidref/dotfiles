@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+# retitle — renomme + retague les pistes "NN - *.opus" d'après une tracklist
+#
+# Usage : retitle DOSSIER TRACKLIST.txt
+#   TRACKLIST.txt : un titre par ligne, ligne N = piste N
+#   -> "NN - Titre.opus" + tag title + tracknumber
+import sys, re
+from pathlib import Path
+from mutagen.oggopus import OggOpus
+
+d, tl = Path(sys.argv[1]).expanduser(), Path(sys.argv[2]).expanduser()
+titles = [l.strip() for l in tl.read_text(encoding="utf-8").splitlines() if l.strip()]
+
+for f in sorted(d.glob("*.opus")):
+    m = re.match(r"^(\d+) - ", f.name)
+    if not m:
+        continue
+    n = int(m.group(1))
+    if n > len(titles):
+        print(f"? pas de titre pour {f.name}"); continue
+    t = titles[n - 1]
+    a = OggOpus(f); a["title"] = t; a["tracknumber"] = str(n); a.save()
+    new = f.with_name(f"{n:02d} - {t.replace('/', '-')}.opus")
+    if new != f:
+        f.rename(new)
+    print(f"{n:02d} - {t}")

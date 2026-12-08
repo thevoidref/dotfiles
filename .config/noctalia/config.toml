@@ -11,9 +11,9 @@ avatar_path          = "/home/void/.face"
 telemetry_enabled    = false
 clipboard_enabled    = true
 clipboard_auto_paste = "off"
-app_icon_color = "on_surface"
-card_borders = false
-popup_borders = false
+app_icon_color       = "on_surface"
+card_borders         = false
+popup_borders        = false
 
 [shell.panel]
 transparency_mode = "solid"
@@ -36,11 +36,12 @@ categories    = false
 sort_by_usage = false
 compact = true
 
+# Taken shortcuts : calc emo pan session wal win // d (projects) a (pages) x (prompts) m (music)
 [shell.launcher.dmenu.entry.projects]
 command = "/home/void/.dotfiles/scripts/launcher/projects.fish"
 exec = "/home/void/.dotfiles/scripts/launcher/projects.fish {selection}"
 label = "Projects"
-prefix = "proj"
+prefix = "d"
 glyph = "code"
 global = false
 
@@ -48,7 +49,7 @@ global = false
 command = "/home/void/.dotfiles/scripts/launcher/pages.fish"
 exec = "/home/void/.dotfiles/scripts/launcher/pages.fish {selection}"
 label = "Pages"
-prefix = "pag"
+prefix = "a"
 glyph = "world"
 global = false
 
@@ -56,17 +57,25 @@ global = false
 command = "/home/void/.dotfiles/scripts/launcher/prompts.fish"
 exec = "/home/void/.dotfiles/scripts/launcher/prompts.fish {selection}"
 label = "Prompts"
-prefix = "prom"
+prefix = "x"
 glyph = "clipboard"
 global = false
 
+[shell.launcher.dmenu.entry.music]
+command = "printf 'Play/Pause\nNext\nPrevious\n'; cd ~/Music && find . -mindepth 3 -maxdepth 3 -type d | sed 's|^\\./||' | sort"
+label = "Musique"
+prefix = "m"
+glyph = "music"
+global = false
+exec = "case \"{selection}\" in Play/Pause) playerctl -p tauon play-pause ;; Next) playerctl -p tauon next ;; Previous) playerctl -p tauon previous ;; *) setsid -f tauon ~/Music/\"{selection}\" ;; esac"
+
 # ── Session menu ──────────────────────────────────────────────
 
-        [shell.launcher.providers.calculator]
-        global = true
+[shell.launcher.providers.calculator]
+global = false
 
-        [shell.launcher.providers.windows]
-        global = false
+[shell.launcher.providers.windows]
+global = false
 
 [[shell.session.actions]]
 action = "lock"
@@ -89,13 +98,8 @@ shortcut = "4"
 countdown_seconds = 2
 
 [[shell.session.actions]]
-action = "reboot_uefi"
-shortcut = "5"
-countdown_seconds = 2
-
-[[shell.session.actions]]
 action = "shutdown"
-shortcut = "6"
+shortcut = "5"
 countdown_seconds = 2
 variant = "destructive"
 

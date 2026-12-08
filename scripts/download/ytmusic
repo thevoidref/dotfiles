@@ -3,18 +3,22 @@
 #
 # Usage : ytmusic [options] URL
 #   -a ARTIST   artiste (défaut : uploader YouTube)
+#   -B ALBUMART artiste de l'album (défaut : = artiste)
 #   -A ALBUM    album (défaut : nom de la playlist)
 #   -t TITLE    titre (son seul uniquement)
 #   -s PREFIX   retire ce préfixe des titres, ex : "Loop Hero - "
 #   -S SUFFIX   coupe le titre à partir de ce texte, ex : " (FINAL FANTASY X"
+#   -x REGEX    retire du titre ce qui matche la regex brute, ex : '^.* - ' (tout jusqu'au dernier " - ")
 #   -o DIR      dossier racine (défaut : ~/Music)
 #   -g GENRE    style : tag genre + dossier ~/Music/GENRE, ex : "Metal"
 #   -d          titres "...Disc1 - Track22 - Titre" -> disque/piste + titre propre
 #   -c BROWSER  utilise les cookies du navigateur (firefox, chromium, brave...) si "not a bot"
 #   -C          album complet en 1 vidéo : découpe selon les timestamps
+#   -P          pochette de l'album = miniature de la playlist (YouTube Music), dans tous les morceaux
 #   -q          pochette carrée (coupe les bandes noires d'une miniature 16:9)
 #   -f          force : retélécharge et écrase (ignore l'archive)
 #   -N          pas de dossier artiste (direct ALBUM/, sinon Divers/)
+#   -m MIN      playlist : ne télécharge que si elle a au moins MIN morceaux (ex : -m 4)
 #   -n          numérote les pistes (playlist) : "01 - Titre"
 #   -h          aide
 #
@@ -58,6 +62,10 @@
 #      -> ~/Music/Stoner/Black Sky Giant/Planet Terror/01 - Planet Terror.opus
 #                                                    02 - Asteroid Hermit.opus ...
 #
+#   8. Album YouTube Music, vraie pochette au lieu des miniatures des clips
+#      ytmusic -P -n -g Stoner -a Monkey3 -A Sphere "https://youtube.com/playlist?list=..."
+#      -> ~/Music/Stoner/Monkey3/Sphere/01 - Spirals.opus ... + cover.jpg
+#
 # Notes :
 #   - toujours mettre l'URL entre guillemets (zsh + "?")
 #   - déjà téléchargé = sauté ; pour refaire : -f
@@ -66,25 +74,29 @@
 
 set -euo pipefail
 
-ARTIST="" ALBUM="" TITLE="" PREFIX="" SUFFIX="" INDEX="" DISC="" GENRE="" BROWSER="" CHAPTERS="" SQUARE="" FORCE="" NOART=""
+ARTIST="" ALBUM="" TITLE="" PREFIX="" SUFFIX="" INDEX="" DISC="" GENRE="" BROWSER="" CHAPTERS="" SQUARE="" FORCE="" NOART="" PLCOVER="" ALBUMARTIST="" MIN="" REGEX=""
 OUT="$HOME/Music"
 
 usage() { sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
 
-while getopts "a:A:t:s:S:o:g:c:CqfNndh" opt; do
+while getopts "a:A:B:t:s:S:x:o:g:c:m:CqfNPndh" opt; do
   case $opt in
     a) ARTIST=$OPTARG ;;
     A) ALBUM=$OPTARG ;;
+    B) ALBUMARTIST=$OPTARG ;;
     t) TITLE=$OPTARG ;;
     s) PREFIX=$OPTARG ;;
     S) SUFFIX=$OPTARG ;;
+    x) REGEX=$OPTARG ;;
     o) OUT=$OPTARG ;;
     g) GENRE=$OPTARG ;;
     c) BROWSER=$OPTARG ;;
+    m) MIN=$OPTARG ;;
     C) CHAPTERS=1 ;;
     q) SQUARE=1 ;;
     f) FORCE=1 ;;
     N) NOART=1 ;;
+    P) PLCOVER=1 ;;
     n) INDEX="%(playlist_index)02d - " ;;
     d) DISC=1 ;;
     h) usage ;;
@@ -103,8 +115,9 @@ YTDLP="$(dirname "$(readlink -f "$0")")/yt-dlp"
 args=(
   --extract-audio --audio-format opus --audio-quality 0
   --embed-metadata --convert-thumbnails jpg
-  --concurrent-fragments 16 --retries 10 --fragment-retries 10
-  --ignore-errors
+  --concurrent-fragments 4 --retries 10 --fragment-retries 10
+  --sleep-interval 4 --max-sleep-interval 6
+  --ignore-errors --extractor-args "youtube:lang=en"
 )
 # Archive = déjà téléchargé -> sauté. -f : ignore l'archive et écrase.
 if [[ -n $FORCE ]]; then
@@ -118,9 +131,16 @@ fi
 lit() { printf '%%(id&)s%s' "${1//%/%%}"; }
 esc() { printf '%s' "$1" | sed 's/[][\\.*^$+?(){}|]/\\&/g'; }
 [[ -n $PREFIX ]] && args+=(--replace-in-metadata title "^$(esc "$PREFIX")" "")
+[[ -n $REGEX  ]] && args+=(--replace-in-metadata title "$REGEX" "")
 [[ -n $SUFFIX ]] && args+=(--replace-in-metadata title "$(esc "$SUFFIX").*$" "")
 [[ -n $ARTIST ]] && args+=(--parse-metadata "$(lit "$ARTIST"):%(artist)s")
 [[ -n $TITLE  ]] && args+=(--parse-metadata "$(lit "$TITLE"):%(title)s")
+# Album artist : -B, sinon = artiste (ou chaîne YouTube)
+if [[ -n $ALBUMARTIST ]]; then
+  args+=(--parse-metadata "$(lit "$ALBUMARTIST"):%(album_artist)s")
+else
+  args+=(--parse-metadata "%(artist,uploader)s:%(album_artist)s")
+fi
 [[ -n $BROWSER ]] && args+=(--cookies-from-browser "$BROWSER")
 [[ -n $GENRE  ]] && args+=(--parse-metadata "$(lit "$GENRE"):%(genre)s")
 
@@ -130,6 +150,7 @@ ART=""; [[ -n $ARTIST && -z $NOART ]] && ART="%(artist)s/"
 if [[ $URL == *"list="* ]]; then
   # Playlist = album
   args+=(--yes-playlist)
+  [[ -n $MIN ]] && args+=(--match-filters "playlist_count>=$MIN")   # singles/EP sautés
   # Album : -A, sinon nom de la playlist ; mais -a sans -A = simple collection
   # de l'artiste -> pas d'album (évite "Unroyal/Unroyal songs/")
   NOALBUM=""
@@ -141,7 +162,10 @@ if [[ $URL == *"list="* ]]; then
     args+=(--parse-metadata "playlist_title:%(album)s")
   fi
   [[ -z $NOALBUM ]] && args+=(--parse-metadata "playlist_index:%(track_number)s")
-  args+=(--parse-metadata "%(artist,uploader)s:%(album_artist)s")
+  if [[ -n $PLCOVER ]]; then
+    DIRS=$(mktemp)
+    args+=(--exec "after_move:dirname %(filepath)q >> $DIRS")   # dossiers -> pochette après
+  fi
   if [[ -n $DISC ]]; then
     args+=(--parse-metadata 'title:(?i)^.*?disc\s*(?P<disc_number>\d+)\W*track\s*(?P<track_number>\d+)\s*-\s*(?P<title>.+)$')
     if [[ -n $INDEX ]]; then INDEX="%(disc_number)s-%(track_number)s - "; fi
@@ -187,6 +211,21 @@ fi
 # Pochette intégrée au fichier, sauf en mode -C (ffmpeg ne sait pas découper avec)
 [[ -z $CHAPTERS ]] && args+=(--embed-thumbnail)
 
+# Intègre $1/cover.jpg dans tous les .opus du dossier $1 (remplace la pochette)
+embed_cover() {
+  [[ -f $1/cover.jpg ]] || return 0
+  python3 - "$1/cover.jpg" "$1"/*.opus <<'PY' || echo "Pochette non intégrée (mutagen ?) — cover.jpg reste dans $1"
+import sys, base64
+from mutagen.oggopus import OggOpus
+from mutagen.flac import Picture
+pic = Picture(); pic.type = 3; pic.mime = "image/jpeg"
+pic.data = open(sys.argv[1], "rb").read()
+b64 = base64.b64encode(pic.write()).decode()
+for f in sys.argv[2:]:
+    a = OggOpus(f); a["METADATA_BLOCK_PICTURE"] = [b64]; a.save()
+PY
+}
+
 mkdir -p "$OUT"
 rc=0; "$YTDLP" "${args[@]}" "$URL" || rc=$?
 
@@ -204,21 +243,25 @@ if [[ -n $CHAPTERS && -s $FULLS ]]; then
         -metadata:s:a title="$t" -metadata:s:a track="$((10#$num))" "$d/.tmp.opus" \
         && mv "$d/.tmp.opus" "$new" && { [[ $f == "$new" ]] || rm -f "$f"; }
     done
-    # pochette dans chaque morceau (mutagen, comme yt-dlp)
-    [[ -f $d/cover.jpg ]] && { python3 - "$d/cover.jpg" "$d"/[0-9][0-9]\ -\ *.opus <<'PY' || echo "Pochette non intégrée (mutagen ?) — cover.jpg reste dans le dossier"; }
-import sys, base64
-from mutagen.oggopus import OggOpus
-from mutagen.flac import Picture
-pic = Picture(); pic.type = 3; pic.mime = "image/jpeg"
-pic.data = open(sys.argv[1], "rb").read()
-b64 = base64.b64encode(pic.write()).decode()
-for f in sys.argv[2:]:
-    a = OggOpus(f); a["METADATA_BLOCK_PICTURE"] = [b64]; a.save()
-PY
+    embed_cover "$d"
     echo "Découpé → $d"
   done < "$FULLS"
 fi
 [[ -n $CHAPTERS ]] && rm -f "$FULLS"
+
+# -P : télécharge la miniature de la playlist (= pochette album) -> cover.jpg -> tous les morceaux
+if [[ -n $PLCOVER && -s ${DIRS:-} ]]; then
+  ck=(); [[ -n $BROWSER ]] && ck=(--cookies-from-browser "$BROWSER")
+  sort -u "$DIRS" | while IFS= read -r d; do
+    "$YTDLP" "${ck[@]}" --flat-playlist --skip-download --write-thumbnail \
+      -o "pl_thumbnail:$d/cover.%(ext)s" "$URL" >/dev/null || true
+    for c in "$d"/cover.*; do
+      [[ -e $c && $c != "$d/cover.jpg" ]] && ffmpeg -loglevel error -y -i "$c" "$d/cover.jpg" && rm -f "$c"
+    done
+    embed_cover "$d"; echo "Pochette album → $d"
+  done
+fi
+[[ -n $PLCOVER ]] && rm -f "${DIRS:-}"
 
 echo "Terminé → $OUT"
 exit $rc

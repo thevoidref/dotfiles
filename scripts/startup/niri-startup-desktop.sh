@@ -18,7 +18,7 @@ foot --app-id=btop -e btop &
 vesktop &
 codium ~/.dotfiles &
 codium ~/Code/Nixos/main &
-thunar ~/Music/Stream/ &
+thunar ~/Music &
 tauon &
 
 sleep 5  # Avoid app taking focus
