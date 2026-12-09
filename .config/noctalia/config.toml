@@ -36,12 +36,27 @@ categories    = false
 sort_by_usage = false
 compact = true
 
-# Taken shortcuts : calc emo pan session wal win // d (projects) a (pages) x (prompts) m (music)
+# Taken shortcuts : emo pan zzsession zzwin zzcalc 
+# w (wal) c (projects) a (pages) x (prompts) m (music)
+
+[shell.launcher.providers.calculator]
+prefix = "zzcalc"
+
+[shell.launcher.providers.windows]
+global = false
+prefix = "zzwin"
+
+[shell.launcher.providers.session]
+prefix = "zzsession"
+
+[shell.launcher.providers.wallpaper]
+prefix = "w"
+
 [shell.launcher.dmenu.entry.projects]
 command = "/home/void/.dotfiles/scripts/launcher/projects.fish"
 exec = "/home/void/.dotfiles/scripts/launcher/projects.fish {selection}"
 label = "Projects"
-prefix = "d"
+prefix = "c"
 glyph = "code"
 global = false
 
@@ -70,12 +85,6 @@ global = false
 exec = "case \"{selection}\" in Play/Pause) playerctl -p tauon play-pause ;; Next) playerctl -p tauon next ;; Previous) playerctl -p tauon previous ;; *) setsid -f tauon ~/Music/\"{selection}\" ;; esac"
 
 # ── Session menu ──────────────────────────────────────────────
-
-[shell.launcher.providers.calculator]
-global = false
-
-[shell.launcher.providers.windows]
-global = false
 
 [[shell.session.actions]]
 action = "lock"
@@ -371,7 +380,7 @@ pill_scale         = 0.62
 active_pill_size   = 2.6
 focused_color      = "primary"
 occupied_color     = "secondary"
-empty_color        = "surface_variant"
+empty_color        = "surface_container"
 urgent_color       = "error"
 
 [widget.network]

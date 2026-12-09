@@ -17,7 +17,7 @@
 #   -P          pochette de l'album = miniature de la playlist (YouTube Music), dans tous les morceaux
 #   -q          pochette carrée (coupe les bandes noires d'une miniature 16:9)
 #   -f          force : retélécharge et écrase (ignore l'archive)
-#   -N          pas de dossier artiste (direct ALBUM/, sinon Divers/)
+#   -N          pas de dossier artiste (ALBUM/ ; -C : "Artiste - Album/" ; sinon Divers/)
 #   -m MIN      playlist : ne télécharge que si elle a au moins MIN morceaux (ex : -m 4)
 #   -n          numérote les pistes (playlist) : "01 - Titre"
 #   -h          aide
@@ -117,7 +117,7 @@ args=(
   --embed-metadata --convert-thumbnails jpg
   --concurrent-fragments 4 --retries 10 --fragment-retries 10
   --sleep-interval 4 --max-sleep-interval 6
-  --ignore-errors --extractor-args "youtube:lang=en"
+  --ignore-errors --extractor-args "youtube:lang=en" --windows-filenames
 )
 # Archive = déjà téléchargé -> sauté. -f : ignore l'archive et écrase.
 if [[ -n $FORCE ]]; then
@@ -147,7 +147,7 @@ fi
 # Dossier artiste : seulement avec -a, sauf -N
 ART=""; [[ -n $ARTIST && -z $NOART ]] && ART="%(artist)s/"
 
-if [[ $URL == *"list="* ]]; then
+if [[ $URL == *"list="* || $URL == */sets/* || $URL == */album/* ]]; then
   # Playlist = album
   args+=(--yes-playlist)
   [[ -n $MIN ]] && args+=(--match-filters "playlist_count>=$MIN")   # singles/EP sautés
@@ -188,7 +188,7 @@ else
     FULLS=$(mktemp)
     # Album complet en 1 vidéo -> 1 fichier par chapitre (timestamps)
     [[ -z $ALBUM ]] && args+=(--parse-metadata "title:%(album)s")
-    DIR="$OUT/%(album)s"; [[ -z $NOART ]] && DIR="$OUT/%(artist,uploader)s/%(album)s"
+    DIR="$OUT/Divers/%(artist,uploader)s - %(album)s"; [[ -z $NOART ]] && DIR="$OUT/%(artist,uploader)s/%(album)s"
     args+=(
       --split-chapters
       --write-thumbnail -o "thumbnail:$DIR/cover.%(ext)s"   # cover.jpg, intégrée après découpe

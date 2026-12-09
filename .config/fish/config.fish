@@ -21,6 +21,7 @@ abbr -a cdnix    'cd ~/Code/Nixos'
 abbr -a nixsw    'sudo nixos-rebuild switch --flake /etc/nixos#north-desktop'
 abbr -a nixbuild 'sudo nixos-rebuild build --flake /etc/nixos#north-desktop'
 abbr -a nixboot  'sudo nixos-rebuild boot --flake /etc/nixos#north-desktop'
+abbr -a astrozip 'npm run build && cd dist && zip -r ../dist.zip . && cd ..'
 abbr -a dofmulti 'cd ~/Code/Games/Dofus && nix-shell'
 
 zoxide init fish | source

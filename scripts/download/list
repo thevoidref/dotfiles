@@ -1,9 +1,4 @@
 #!/usr/bin/env bash
-# Généré par mkytdl — vérifie les lignes "# Artiste -> chaîne" avant de lancer
-
-# Dead Man's Eyes -> INTROUVABLE 
-
-# Spiral Skies -> Spiral Skies https://www.youtube.com/channel/UCSo2Tp1LB2YeXglTOnOUb9A
 
 # The Pilgrim -> The Pilgrim - Topic https://www.youtube.com/channel/UC5-wCite5jSqDj2H0sFjLVw
 
@@ -12,8 +7,6 @@
 # Brunt -> BRUNT Workwear https://www.youtube.com/channel/UCsmZw1BPUUl3kdklKOE5itw
 
 # Camel Driver -> Camel Driver https://www.youtube.com/channel/UCYBC8iZlKDRScpT8dihQObQ
-
-# Da Captain Trips -> Da Captain Trips - Topic https://www.youtube.com/channel/UCpP7Qyrs5fOuMss6ZfELxWw
 
 # Dead Otter -> Dead Otter https://www.youtube.com/channel/UC6utkL5B21i7bv3BtVVAT5g
 
@@ -25,21 +18,15 @@
 
 # Iguana -> INTROUVABLE 
 
-# Lords of Cyclops -> 𝙻𝙾𝚁𝙳 𝚇 https://www.youtube.com/channel/UC_65IPUWNfpiTIKhHfiwsFA
-
 # Mythic Sunship -> INTROUVABLE 
 
 # Re-Stoned -> The Re-Stoned - Topic https://www.youtube.com/channel/UCEySDpaqklvmn4WRYfh-xyQ
-
-# Somali Yacht Club -> INTROUVABLE 
 
 # Stone Rebels -> Stone Rebel https://www.youtube.com/channel/UCUb9rb-uLyxdSZAiBTtrKtg
 
 # Stoned Jesus -> INTROUVABLE 
 
 # Stonila -> STONI LA PERLA OSCURA https://www.youtube.com/channel/UCA5eMylE3ADOiyyh_CdQyUw
-
-# The Marlboro Men -> The Marlboro Men - Topic https://www.youtube.com/channel/UCjz-PzWv7_ZolLzYo391osg
 
 # Yawning Man -> Yawning Man - Topic https://www.youtube.com/channel/UCb2AJyIjUmGEpEGF5UIawDA
 
@@ -57,199 +44,9 @@
 
 # Mad God -> The Madgod  https://www.youtube.com/channel/UC3qCNXU-_bzcu0qwMEHw4vA
 
-# Mammoth Weed Wizard Bastards -> Mammoth Weed Wizard Bastard - Topic https://www.youtube.com/channel/UCt1elatEd-4cmat8H7B8RFQ
-
-# Marilyn Manson -> Marilyn Manson https://www.youtube.com/channel/UCbirjI1K3MGu0-Y1gTBNR5w
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "One Assassination Under God - Chapter 2 (Expanded Edition)" "https://www.youtube.com/playlist?list=OLAK5uy_lhx1IOZSSAt1yy9Rd1GgubC4ALacY6cRU"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "One Assassination Under God - Chapter 1" "https://www.youtube.com/playlist?list=OLAK5uy_lUJ8pWq7hOssWWNKAdTjEAN_E6VQkc7vg"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Sweet Dreams Baby" "https://www.youtube.com/playlist?list=OLAK5uy_n1nlumIx7JroSjDH-iYzHfWKgLNeeB06M"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "WE ARE CHAOS" "https://www.youtube.com/playlist?list=OLAK5uy_ns-3rXngjqiNMD-pgbBueBwRk9-Kz3k8I"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Live as Hell 1992 + bonus track" "https://www.youtube.com/playlist?list=OLAK5uy_laeRCo2mJI2SyCq9oxUf6hsBZC-oeysu0"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Heaven Upside Down" "https://www.youtube.com/playlist?list=OLAK5uy_lwBDilby1uGNarFZJK9hMLvSu-GLR6Nwg"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "The Pale Emperor" "https://www.youtube.com/playlist?list=OLAK5uy_lDzAgyVk4eFNGkw14HxRHuEykSIaFOupY"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Bed Head" "https://www.youtube.com/playlist?list=OLAK5uy_kuZQrS7nf4n5qTeGOKx_019Ex-xPE8g_0"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Rock Legacy Vol 2" "https://www.youtube.com/playlist?list=OLAK5uy_nq1SdqPKFx3eFA9f1LQeOwBFxNdLqx6EM"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "My Monkey" "https://www.youtube.com/playlist?list=OLAK5uy_nIerx8WT5WVo8SnGU8VXWytYWcpEpVqaM"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Son of Man" "https://www.youtube.com/playlist?list=OLAK5uy_lu8BTwmMDmV2cZtRU9cGiQ9H27PvAkd0A"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Born Villain" "https://www.youtube.com/playlist?list=OLAK5uy_lNoLuvJx0EuieEj4BmmDYzfbAO5hxgcug"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Slo-Mo-Tion" "https://www.youtube.com/playlist?list=OLAK5uy_k5a0VPbKBSUG4cj3lTv6YiI1WfmGqV2lY"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Misery Machine Vol. 1" "https://www.youtube.com/playlist?list=OLAK5uy_mYWTBGgRYgycbRWYY1GIWqU5zFJuXwZ4E"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Misery Machine Vol. 2" "https://www.youtube.com/playlist?list=OLAK5uy_kYynANLIR20l6OdXKF5Crn6hv5-2GLGBM"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "The High End of Low (International Version)" "https://www.youtube.com/playlist?list=OLAK5uy_nOeDdXFRhR6bL1pcfPZeud1XyEh5Y9asM"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Antichrist Superstar" "https://www.youtube.com/playlist?list=OLAK5uy_n87j-T-DatuAxzu4WuNAS6ettEFYnZJlQ"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "EAT ME, DRINK ME (International Version)" "https://www.youtube.com/playlist?list=OLAK5uy_n0T0X0KKYWIY0PXd-0KQHIyU74kvOaKoM"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "The Golden Age Of Grotesque" "https://www.youtube.com/playlist?list=OLAK5uy_mqZWFVidK-vptwJiMdn6ORV8REkBeTgMg"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Holy Wood" "https://www.youtube.com/playlist?list=OLAK5uy_kUl5EEUSy-yf8fdO4qP28t3WhKMYNqCdw"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Mechanical Animals" "https://www.youtube.com/playlist?list=OLAK5uy_mK3V2-mBKPscUgDIXHtD2YN2gSKHSuBDI"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Portrait Of An American Family" "https://www.youtube.com/playlist?list=OLAK5uy_lW5ofD_LnvitLS1Sk-nZUWO16yEH3sHpo"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "The Best of Marilyn Manson (Live), Vol. 1" "https://www.youtube.com/playlist?list=OLAK5uy_lMZlvwZ10SGpl-9we8R7ijMUrE4cRIOes"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "From Obscurity 2 Purgatory" "https://www.youtube.com/playlist?list=OLAK5uy_mDt36NBFk6WHho5dKHWgzqANYZcP6Vvco"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Live" "https://www.youtube.com/playlist?list=OLAK5uy_nCa88xbln5lhHCirlcjUb4AimwjLBeUJI"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Cyclops (Live)" "https://www.youtube.com/playlist?list=OLAK5uy_lMWr98yW9ovkYnjNQOdFrl8EOLyNQJ6jA"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "White Trash (Live)" "https://www.youtube.com/playlist?list=OLAK5uy_mRSV0JDlnRI8lotrhHb_PfR-8a_fJMVZE"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "The Last Tour On Earth" "https://www.youtube.com/playlist?list=OLAK5uy_kiO44wSRsB7vs2hWMK8jXPjUN361Sq-LI"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Misery Trash" "https://www.youtube.com/playlist?list=OLAK5uy_kGW6xGEOitCy5SSB41jows-Bq5c88v5Ig"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Dancing With The Antichrist" "https://www.youtube.com/playlist?list=OLAK5uy_nnlCURwfO5RyxESNYw8-DpPWrYhtzA4gs"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "The Peculair Remix" "https://www.youtube.com/playlist?list=OLAK5uy_kOb7nbxNT8wKobuq4LuN5EK4jLKuWQMRk"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Rock Elite: Best of (Marilyn Manson Collection)" "https://www.youtube.com/playlist?list=OLAK5uy_mysUw8PrImrcN9X8bbCeLvrOcl6_fmYvA"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "The Best Of (Marilyn Manson Collection)" "https://www.youtube.com/playlist?list=OLAK5uy_kiwybqRZtjGZJEneZ5ApCILJ-CklcS_TM"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "The Best of Marilyn Manson, Vol. 2" "https://www.youtube.com/playlist?list=OLAK5uy_kC8tYkqJwK6xGAMeGH5r1NIOg51Wu6EMc"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Birth Of The Antichrist" "https://www.youtube.com/playlist?list=OLAK5uy_lVTXDX3SW-7NrbMzLjaqE-tFTyM9j65kg"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Lest We Forget (The Best Of)" "https://www.youtube.com/playlist?list=OLAK5uy_kXWtMJ2EOctB_W7WzZTdC5xjDu7f8XsYE"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "The World According To Marilyn Manson" "https://www.youtube.com/playlist?list=OLAK5uy_lKIdO8LaXlEdnS6wdNO9mHGy6avuawnUo"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Remix & Repent" "https://www.youtube.com/playlist?list=OLAK5uy_kILw05tqkndrKJNoSpBRq9tQyOjfgO_5U"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Smells Like Children" "https://www.youtube.com/playlist?list=OLAK5uy_k4a-uy1RL7a807C5ytRlkLogRqH1OxuFw"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Front Toward Enemy" "https://www.youtube.com/playlist?list=OLAK5uy_n78ny22GyTQPq1ygLqHmgfXqqpLeWqjC0"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Exit Wound" "https://www.youtube.com/playlist?list=OLAK5uy_k7jLRaTeQAwX3A_u4nLDSMtOtbH199yHA"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "In The Air Tonight" "https://www.youtube.com/playlist?list=OLAK5uy_nAQhNgaP-vnob2h3nbjfqiC48hzDxZJ8Y"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Raise The Red Flag" "https://www.youtube.com/playlist?list=OLAK5uy_n39vx7VyDMSozFiD5QakXk4RASV2KNsm8"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "As Sick As The Secrets Within" "https://www.youtube.com/playlist?list=OLAK5uy_mCSK0mH0iVlRdCGxxJEvIHAUf2wwQeLxI"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "DON'T CHASE THE DEAD" "https://www.youtube.com/playlist?list=OLAK5uy_kqAq_uQQg2pYfy0bEx9ALiX6Kqg4jeMwY"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "WE ARE CHAOS" "https://www.youtube.com/playlist?list=OLAK5uy_lNzkvMMJyfaDSS6qyW5AaYU3OZ6QpbaCM"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "God's Gonna Cut You Down" "https://www.youtube.com/playlist?list=OLAK5uy_nBhc7BmvcMafYNe4VT0QH-JUOfflVZ7Q0"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Cry Little Sister" "https://www.youtube.com/playlist?list=OLAK5uy_kucjZiDB-KTSdEfmjeNkfKtKAX0OAjKiQ"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Cupid Carries A Gun" "https://www.youtube.com/playlist?list=OLAK5uy_lzrX4tMFpacdbI6EpS6AVCgWhqRvcnSnE"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Deep Six" "https://www.youtube.com/playlist?list=OLAK5uy_kn2htuz-TeuEqs6mMqgWm94Q7Pb9SWIV8"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Third Day Of A Seven Day Binge" "https://www.youtube.com/playlist?list=OLAK5uy_nKU3_twx7vgcIkuqoe8wFPBPAqBjZO81o"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "No Reflection" "https://www.youtube.com/playlist?list=OLAK5uy_lXAv1pCVT_sbVvvsviDmzTAYoT8Ic8SvE"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Heart-Shaped Glasses (When The Heart Guides The Hand)" "https://www.youtube.com/playlist?list=OLAK5uy_l5at4FfzQjleYBfO1k-354YpJHAVSrQ-k"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Puting Holes In Happiness" "https://www.youtube.com/playlist?list=OLAK5uy_myHt4CPkbVwq6PhMohiIo2kdNkq5xTd4s"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "The Nobodies" "https://www.youtube.com/playlist?list=OLAK5uy_kKLspfcpqqP7iIz6oHX64gXiCxKirUjY8"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Personal Jesus" "https://www.youtube.com/playlist?list=OLAK5uy_k05FitEwRMMoGCfDp32hxYXDJhYxN6arY"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "This Is The New Shit" "https://www.youtube.com/playlist?list=OLAK5uy_mOzW_wYDSt2k0Lq5jhZdC-p6mRCfx5PuA"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Lunchbox" "https://www.youtube.com/playlist?list=OLAK5uy_mUZF3Jy3vFjc0mO9xE7-trd5XhHcXI8Xk"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Get Your Gunn" "https://www.youtube.com/playlist?list=OLAK5uy_kBqCUNNnPWA7pY1DNF8gs_rBnqdO0Coe8"
-ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Slo-Mo-Tion (Dirtyphonics Remix)" "https://www.youtube.com/playlist?list=OLAK5uy_nSG6s1KqvazoINcu5HggqbHXaQpt15WVE"
-
-
-# Setyøursails -> SETYØURSAILS https://www.youtube.com/channel/UCNXQLba8EyegPIWvu_XtP_A
-ytmusic -m 5 -P -n -g "Metal" -a "Setyøursails" -A "PARALYZED" "https://www.youtube.com/playlist?list=OLAK5uy_nBgcy9Qvwiewr_QXWGantulRxdcW3QVR0"
-ytmusic -m 5 -P -n -g "Metal" -a "Setyøursails" -A "Bad Blood" "https://www.youtube.com/playlist?list=OLAK5uy_nRnrJzV1pP-Tv3e2kG-HqhjOr8B6Vu0bE"
-ytmusic -m 5 -P -n -g "Metal" -a "Setyøursails" -A "Nightfall" "https://www.youtube.com/playlist?list=OLAK5uy_mW87l_xd3vRYeEH27aOB26FtwFUqPIZ-0"
-ytmusic -m 5 -P -n -g "Metal" -a "Setyøursails" -A "Enough" "https://www.youtube.com/playlist?list=OLAK5uy_nDcHOUOODKHvymrPuEFzoUa5vJuNJz-U4"
-ytmusic -m 5 -P -n -g "Metal" -a "Setyøursails" -A "Bad Company" "https://www.youtube.com/playlist?list=OLAK5uy_nUSA-KFZiw4_8vzOSToiAPJx_CmqrB20o"
-ytmusic -m 5 -P -n -g "Metal" -a "Setyøursails" -A "Slow Burn" "https://www.youtube.com/playlist?list=OLAK5uy_mQ33jEKWA_EoSh2JJkHjFA0MkonDfouIU"
-ytmusic -m 5 -P -n -g "Metal" -a "Setyøursails" -A "Lately" "https://www.youtube.com/playlist?list=OLAK5uy_kQ4FeKfP_LwbWz3SKAMCNcCBAtMcHD-eU"
-ytmusic -m 5 -P -n -g "Metal" -a "Setyøursails" -A "Bad Blood" "https://www.youtube.com/playlist?list=OLAK5uy_kQevGi2hoTZfT-4hpXPvjEGmsymTLVX-o"
-ytmusic -m 5 -P -n -g "Metal" -a "Setyøursails" -A "Shallow (Single Edit)" "https://www.youtube.com/playlist?list=OLAK5uy_lP3172uRunavwowZGLoLuGShZfIZJ9b1U"
-ytmusic -m 5 -P -n -g "Metal" -a "Setyøursails" -A "Nightfall" "https://www.youtube.com/playlist?list=OLAK5uy_lKHaqfAkSdtKTuAz4mFHvK-Xk1UbymrcI"
-ytmusic -m 5 -P -n -g "Metal" -a "Setyøursails" -A "Mirror" "https://www.youtube.com/playlist?list=OLAK5uy_lm0uGfI_eGTfutVvOE7cElJtHZBgbjdWU"
-ytmusic -m 5 -P -n -g "Metal" -a "Setyøursails" -A "Ghosts" "https://www.youtube.com/playlist?list=OLAK5uy_kIjqO06QKw93VH_qksDFcQzxJ6AKCjMc8"
-ytmusic -m 5 -P -n -g "Metal" -a "Setyøursails" -A "Best of Me" "https://www.youtube.com/playlist?list=OLAK5uy_kj-oy8nP4G3xO3lUw2acc-cZjH0qQX94k"
-
 # Erudite Stoner -> Erudite Stoner - Topic https://www.youtube.com/channel/UCa54jHw08I0XLPedONu2CUg
 
-# God Is an Astronaut -> God Is An Astronaut https://www.youtube.com/channel/UC-bApZr7tuETL3Vc8zLYpbA
-ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "Embers" "https://www.youtube.com/playlist?list=OLAK5uy_nfJg2N8RsfpJNHbwlnMkKYhjhAy_JNOgw"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "Somnia" "https://www.youtube.com/playlist?list=OLAK5uy_mCKRB0mQo2IuNcgm-2NZ7oOnV071dZTv0"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "Ghost Tapes #10" "https://www.youtube.com/playlist?list=OLAK5uy_ktaoRv9Cnf3bo7XGvfd_dJg7NkfKT49rQ"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "Epitaph" "https://www.youtube.com/playlist?list=OLAK5uy_mlnTmFU-_xEZtInr5aoWiRpfXHU3Sqko0"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "Helios / Erebus" "https://www.youtube.com/playlist?list=OLAK5uy_kb7RC4gZcPqKpWR2NnS3mp41nMST5FWWQ"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "Origins" "https://www.youtube.com/playlist?list=OLAK5uy_mJwJCayl_ctcbdlo7gNnhcsR7hzbLjdOk"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "All Is Violent, All Is Bright (2011 Remastered Edition)" "https://www.youtube.com/playlist?list=OLAK5uy_nUH3l5xg0UJ0M2BjhL67tWfu7EIlhsVSM"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "Age of the Fifth Sun" "https://www.youtube.com/playlist?list=OLAK5uy_m1VBAC8R0YnWBZPE3B3M9f9Bx8xvOetvI"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "God Is an Astronaut (2011 Remastered Edition)" "https://www.youtube.com/playlist?list=OLAK5uy_nfYKsxgVOutV2YY7KxsY_E9MX4Rd3Vqgo"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "Far from Refuge (2011 Remastered Edition)" "https://www.youtube.com/playlist?list=OLAK5uy_nV1cXUMqTswIOCBBBwHArCbXw6YfYAm0w"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "A Moment of Stillness (2011 Remastered Edition)" "https://www.youtube.com/playlist?list=OLAK5uy_mZiDXHmEgSREDElCx5CMSWR6__B5i5PuU"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "The End of the Beginning (2011 Remastered Edition)" "https://www.youtube.com/playlist?list=OLAK5uy_lSmjIx389ceZh-bQNG3d8O9XtDpbVwnnM"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "Live @ Hellfest" "https://www.youtube.com/playlist?list=OLAK5uy_lR4tpLGrsCTwtwxmSLFskxMkoObKsdi10"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "The Beginning of the End (Live 20 Year Anniversary Release)" "https://www.youtube.com/playlist?list=OLAK5uy_ka2GskxoNbMovLXB9ilX0idOTrDLQR750"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "All Is Violent, All Is Bright (Live)" "https://www.youtube.com/playlist?list=OLAK5uy_mRSZSYd_HyB4FmZFqv0SPS5L8p2PS4MD0"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "Frozen Twilight (2026)" "https://www.youtube.com/playlist?list=OLAK5uy_nLozlGKellJc_m-P0fEhLk5byOeTdVXP8"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "All Is Violent, All Is Bright (2025)" "https://www.youtube.com/playlist?list=OLAK5uy_lNXRPKwwf3Xo-Oma85JGO42k15104HTrM"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "Odyssey" "https://www.youtube.com/playlist?list=OLAK5uy_kCX0x3bLD2bMoBobKFLiD74qF9_d_5XRQ"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "Embers" "https://www.youtube.com/playlist?list=OLAK5uy_m28vUjrGv0ceRT3H2IKE4BLGXZLOH4z30"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "Falling Leaves" "https://www.youtube.com/playlist?list=OLAK5uy_mBbIq70CM4f96Ic5LlFfKFT3o9dFS1mJA"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "Route 666" "https://www.youtube.com/playlist?list=OLAK5uy_ld_aRPtehqi_0PtenX-ljvFUmpFwVH_2U"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "Coda (Live 20 Year Anniversary Release)" "https://www.youtube.com/playlist?list=OLAK5uy_mSXIMErsatBANQLg3Zquy7KeTdBsmwsPs"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "From Dust to the Beyond" "https://www.youtube.com/playlist?list=OLAK5uy_nqGOF4gF_QynAxonLRHAvMNjyQolxI8Ic"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "Epitaph" "https://www.youtube.com/playlist?list=OLAK5uy_nPT-JcsAfDcO_Pzyx_rc1f82RXg_lXTeo"
-
 # IAH -> KE$IAH https://www.youtube.com/channel/UCjcQYv-r3LEJTEceQCkrzKA
-
-# Moewn -> DonMoenTV https://www.youtube.com/channel/UCcKxZzWKezUfFMsAUSiMY8A
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "REPLAY" "https://www.youtube.com/playlist?list=OLAK5uy_kqj5bKpnSqsyQiEuneDch8A1HskN6TM6g"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "God With Us" "https://www.youtube.com/playlist?list=OLAK5uy_lCz3ghiHabH2XddCEJ4zztiBpiGnAY_0o"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "By Special Request, Vol. 3" "https://www.youtube.com/playlist?list=OLAK5uy_kkdlmTwreRUDevVqRwlDZnvoHPYsZSIJQ"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Worship Today with Don Moen" "https://www.youtube.com/playlist?list=OLAK5uy_ndXxaQR935aHeACHXj03k9FUcbojlFksU"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Worship Resources" "https://www.youtube.com/playlist?list=OLAK5uy_n2e94UNJszPI3rH4gYOZk_QM6n7q-fj-I"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "TriVita's Wellness for You" "https://www.youtube.com/playlist?list=OLAK5uy_l_m8kwba1r6bT74E159tjTLwOVWyqqvS8"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Songs of Hope (Acoustic Worship)" "https://www.youtube.com/playlist?list=OLAK5uy_mhN8-9A0yzF1ZJQvUmxPozOZibpzKP_X8"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "By Special Request: Vol. 2 (Audio Performance Trax)" "https://www.youtube.com/playlist?list=OLAK5uy_l5_ppIjt_cUpnNbmjYd1UWCqp39cXc2fA"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "By Special Request, Vol. 2" "https://www.youtube.com/playlist?list=OLAK5uy_n78nGfF1TVrrjYINKAYE0ScgPsVrSncto"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "McPherson Sessions" "https://www.youtube.com/playlist?list=OLAK5uy_nar6MnsildOEjlmbcTUEEq-F68whkEe2o"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "God Will Make A Way: A Worship Musical" "https://www.youtube.com/playlist?list=OLAK5uy_kJIWghNuARL6AkDflbn_Xw5c_im7tx2jU"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Songs and Stories" "https://www.youtube.com/playlist?list=OLAK5uy_mXXk1n2U-L1FnJNl5916bCYxgtofFk6Y8"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "By Special Request: Vol. 1" "https://www.youtube.com/playlist?list=OLAK5uy_ncNXJYJJifQ10DgOrBcooSndZxZqERMNw"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "By Special Request: Vol. 1 (Audio Performance Trax)" "https://www.youtube.com/playlist?list=OLAK5uy_nMXU9Ium4VeDFY6u92cAhxSRXxcJjhNVA"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Mighty Cross" "https://www.youtube.com/playlist?list=OLAK5uy_lB-DCFpr6HLoEyfvlYxO422oRw5YTnlv4"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "En Tu Presencia" "https://www.youtube.com/playlist?list=OLAK5uy_ljhzUjPcf65aDOKsm1jfCplgzEm7sd5VY"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Hymns of Hope" "https://www.youtube.com/playlist?list=OLAK5uy_ljMZDj04ZBm9PZixcOic-boTyb_k9xfe0"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Hymns of Hope (Audio Performance Trax)" "https://www.youtube.com/playlist?list=OLAK5uy_ndg0TlrTt_YvUbSrVPCV_bCDfGDNk-I-U"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Praise with Don Moen" "https://www.youtube.com/playlist?list=OLAK5uy_nFpWG4KLg0F7vfdp1kRGaGj_z482D9N1I"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Thank You Lord" "https://www.youtube.com/playlist?list=OLAK5uy_nTmObY0QzH9DATosjdaxwUj_4OA2k9c4M"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Christmas: A Season of Hope" "https://www.youtube.com/playlist?list=OLAK5uy_ndH8o0j_LXISMMG4M-Oc8H1get3nmtftQ"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Hymnbook" "https://www.youtube.com/playlist?list=OLAK5uy_m2cDbwe__SS8RL75k6dF7vnMdKtHHgUQo"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Hymnbook (Audio Performance Trax)" "https://www.youtube.com/playlist?list=OLAK5uy_lmsV-ecUKKnzqfRMnis466ryz3Dl9PKFE"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Uncharted Territory" "https://www.youtube.com/playlist?list=OLAK5uy_lw4s5mrE_0I7j8oSnhXjMJ6wTR-CmwYS4"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Uncharted Territory (Audio Performance Trax)" "https://www.youtube.com/playlist?list=OLAK5uy_mwiTr8_s4Cs7vocDE5E_LX3qC5qvKZhkI"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "I Believe There Is More" "https://www.youtube.com/playlist?list=OLAK5uy_lCwG-vhkGPp1WCWc27kAjHhp9UkDH0xMk"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "God For Us" "https://www.youtube.com/playlist?list=OLAK5uy_mzMR3mLmdw8TgD78Ukc5lV7t3fzXx6wRc"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Hiding Place" "https://www.youtube.com/playlist?list=OLAK5uy_kdjwL8xkfNuny-uXoJ5rDr2K4Vc-IbdT4"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Trono De Gracia" "https://www.youtube.com/playlist?list=OLAK5uy_kkhDO9BzUoDDKFRarhF4rJXgVE4WXwPm4"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "God In Us" "https://www.youtube.com/playlist?list=OLAK5uy_lpqLl723QkuEs6gQRI13SrdcI8jSWlYAk"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "God is Good" "https://www.youtube.com/playlist?list=OLAK5uy_mq4RKF6XuIoXb7mjJjoHC4XcHbiPl1HqU"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "God Will Make A Way" "https://www.youtube.com/playlist?list=OLAK5uy_koGzjI10gwSaIc_fpaW9r4-wSih0c6xzk"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Let Your Glory Fall" "https://www.youtube.com/playlist?list=OLAK5uy_nZwpn3N1zIL07d_VdAdlEOnes80OX3g70"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Emmanuel Has Come (Instrumental)" "https://www.youtube.com/playlist?list=OLAK5uy_nA2I_CNiJSJhpOz1FgbrMVCeQ3P4w0F_U"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Rivers of Joy (Split Trax)" "https://www.youtube.com/playlist?list=OLAK5uy_nS4G4TEDGl3JK--pJ_qW1MkzzQpyG7mNM"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Worship With Don Moen" "https://www.youtube.com/playlist?list=OLAK5uy_kyLPa9W-7kcU7xSeswooEExzeE2-IlHk8"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Trust In The Lord" "https://www.youtube.com/playlist?list=OLAK5uy_mysA6KZZ7XLlH8iNSar4826M9oFXP0Xvg"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Eternal God" "https://www.youtube.com/playlist?list=OLAK5uy_n8royEmkbj1964d-4Vh1S4ViP8DNQidHE"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Bless the Lord" "https://www.youtube.com/playlist?list=OLAK5uy_nbFR2U9nHK13Z4xnq3dOIvMyrujQ_EUMQ"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Steadfast Love" "https://www.youtube.com/playlist?list=OLAK5uy_keIPFpeXONq5HCsFl4CbSFpWAyEaizQPA"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Give Thanks (Trax)" "https://www.youtube.com/playlist?list=OLAK5uy_mIzQ_qQHsPjuoO65pIJP_9u7_xqxuBmNo"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Worship Again with Don Moen" "https://www.youtube.com/playlist?list=OLAK5uy_khJASv3Oqs7AZWE3LZN2KAwNQ7_qVwSpY"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Christmas with Don Moen (Live at First Baptist Jacksonville)" "https://www.youtube.com/playlist?list=OLAK5uy_mKGfPak3dewKW6E7WvRWbWwVpcMaINm4g"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "God Will Make A Way: A Worship Musical (Live at FBC Jacksonville)" "https://www.youtube.com/playlist?list=OLAK5uy_nATTEU1OlYaVvneUD0hkIn-Sjc-MTwYtw"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Give Thanks (Live)" "https://www.youtube.com/playlist?list=OLAK5uy_mbJV07pG-KR-1AoiWfCKYjKoeSISkseXM"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Heal Our Land (Live)" "https://www.youtube.com/playlist?list=OLAK5uy_lfBpFO-ap96U1uG4S85QRE6dN9Z8ndJok"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "God Will Make a Way: The Best of Don Moen (Live)" "https://www.youtube.com/playlist?list=OLAK5uy_mQdWWQlF1wApUXDzXpKbmu0mXcEnrpUpk"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "I Will Sing (Live)" "https://www.youtube.com/playlist?list=OLAK5uy_nCVJFBy3daeYpWFQCWIyPRilOd8eRpXaY"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Más De Ti (En Vivo)" "https://www.youtube.com/playlist?list=OLAK5uy_lLD8OgQKrq8hc51jUM6z0cJ4N1JEiLvZM"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Rivers of Joy (Live)" "https://www.youtube.com/playlist?list=OLAK5uy_mJsCGFJml5ipLVSCNEniqqULZf9jCx3ws"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Don Moen Collection" "https://www.youtube.com/playlist?list=OLAK5uy_kL9g4CUJUYl5stTeSYHtAUhylYIfWi8VI"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Ultimate Collection" "https://www.youtube.com/playlist?list=OLAK5uy_l1SqsILDN9sfGSAMJrT69gRnAAPwMJoc8"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "God Will Make a Way: The Best of Don Moen" "https://www.youtube.com/playlist?list=OLAK5uy_mXkaRyxEECzarKq6nAWbFWTgdslvnPDF0"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "He's On Our Side" "https://www.youtube.com/playlist?list=OLAK5uy_lQ-I1vdlhM6YsyNbM5IiiVlox9CEfnCyk"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Upper Room Sessions" "https://www.youtube.com/playlist?list=OLAK5uy_n-_YeBrj8UcSFr9SeCn7oYiZWlzYRM9Ok"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Grace" "https://www.youtube.com/playlist?list=OLAK5uy_mOgxfuxst6qeMvizbuQVSX18wKAgqLLdE"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Soundcheck Sessions" "https://www.youtube.com/playlist?list=OLAK5uy_nyLIwnOYJbW54lyYEtSYPiS51u_TbKhd8"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "God Will Make A Way" "https://www.youtube.com/playlist?list=OLAK5uy_lZrJOA9WxUL1hEbrPONBNjz4TAj8Mif24"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "I Will Sing (Live)" "https://www.youtube.com/playlist?list=OLAK5uy_nfsuH7xyJ3_cJDUQ5zo75qrKxNyrcIeVg"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Return to Me (Short Version)" "https://www.youtube.com/playlist?list=OLAK5uy_mPUN1IgxnQ2AH1qLl50kOy4d66jEViALs"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Goodness of God" "https://www.youtube.com/playlist?list=OLAK5uy_mtSfm3_37d93IZyiuiC14C1LZslligplo"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Great Is Your Mercy" "https://www.youtube.com/playlist?list=OLAK5uy_mR63_syNu6wAUmaypYhvkF3LJYVAJjv4k"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Return to Me" "https://www.youtube.com/playlist?list=OLAK5uy_mPmb4y2YP4lVaUfC07wt4zq_xTVJdtIqw"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Season of Hope (Trax)" "https://www.youtube.com/playlist?list=OLAK5uy_l5zFB78tfsbOuHN40J4Qe25YZHpmADCoY"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "A Hungry Heart" "https://www.youtube.com/playlist?list=OLAK5uy_khU102mWXKP0zsSvxZREPfe44dU3hG4eU"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Two Hands One Heart" "https://www.youtube.com/playlist?list=OLAK5uy_mrepe0u2z3MFCpQDB0lvqYx7jO95jeaQE"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Ocean Way Sessions" "https://www.youtube.com/playlist?list=OLAK5uy_l981Q65dYsr3Z5Nh1281HraqA56x29aBU"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "The Experience 2020 (Live)" "https://www.youtube.com/playlist?list=OLAK5uy_nb8Sten-XI-5lRTzSjkpAyWDJPjWtI6xs"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Here We Are [Live]" "https://www.youtube.com/playlist?list=OLAK5uy_kf9d_8rcEobumJ8bPVgeYpyHJHfTx-EdU"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "Two Hands, One Heart [Live]" "https://www.youtube.com/playlist?list=OLAK5uy_lT9_vZExYhICTqcbad_opNMw968X4ybZk"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "Moewn" -A "I Will Sing [Live]" "https://www.youtube.com/playlist?list=OLAK5uy_mdjttzXAxN0zzvYfPVH6h5LZFXWL6TdRc"
-
-# My Sleeping Karma -> thekarmasleeps https://www.youtube.com/channel/UCXRjeQG79NUkqZgOnurVFDA
-ytmusic -m 5 -P -n -g "Post-Rock" -a "My Sleeping Karma" -A "Atma" "https://www.youtube.com/playlist?list=OLAK5uy_keHbK9IL0qgsFtReoeuge8tFLVXsx1V6M"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "My Sleeping Karma" -A "Moksha" "https://www.youtube.com/playlist?list=OLAK5uy_ka4PoCGomwiTW2_XA43xWqWWTuUhx3KIk"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "My Sleeping Karma" -A "Soma" "https://www.youtube.com/playlist?list=OLAK5uy_kuoX7qLVwI9p3omGWg8NZRVzjuCQHh3Ao"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "My Sleeping Karma" -A "Tri" "https://www.youtube.com/playlist?list=OLAK5uy_mm45BGrCgzBei4C-sfDAItC_AM4AN9IW4"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "My Sleeping Karma" -A "Satya" "https://www.youtube.com/playlist?list=OLAK5uy_kGXNSeG3lbR9xwSVqg2Ji76_i9iDkuHug"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "My Sleeping Karma" -A "My Sleeping Karma" "https://www.youtube.com/playlist?list=OLAK5uy_l_nyDTGy4TugSRPErKqNFwaVLVLMRjEFM"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "My Sleeping Karma" -A "Mela Ananda (Live)" "https://www.youtube.com/playlist?list=OLAK5uy_mnrCTZ6tKAtNuxdqSgfJ5HKzEiFVFSK20"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "My Sleeping Karma" -A "Mukti" "https://www.youtube.com/playlist?list=OLAK5uy_nAwVHE4XRfbkWiMZacqf-ya9q5QA5AcmQ"
-ytmusic -m 5 -P -n -g "Post-Rock" -a "My Sleeping Karma" -A "Prema" "https://www.youtube.com/playlist?list=OLAK5uy_k1xXWwXjTgOMG-Oyz6p1LKaSoV-c_Vg18"
 
 # Oh Hiroshima -> Oh Hiroshima - Topic https://www.youtube.com/channel/UCo3tjKipTEYjJsiIVvL0uOw
 

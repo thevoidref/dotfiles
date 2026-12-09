@@ -9,6 +9,8 @@
 #
 # Artiste retiré du début du titre = tag ARTIST, sinon dossier artiste (Genre/ARTISTE/Album).
 # Dans un dossier Divers, le nom de fichier garde "Artiste - Titre" (seul le tag TITLE est nettoyé).
+# Noms de fichiers compatibles Windows/Android/Syncthing : ? " : * < > | \ / -> ？ ' ： ＊ ＜ ＞ ｜ ⧹ ⧸
+# (le tag TITLE garde les vrais caractères).
 
 DRY=""; [[ ${1:-} == -n ]] && { DRY=1; shift; }
 [[ -d ${1:-} ]] || { sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//'; exit 1; }
@@ -30,6 +32,8 @@ def clean(t, artist):
 
 # yt-dlp remplace ? / : * " < > \ dans les noms de fichiers -> on les remet dans le tag
 UNSAFE = str.maketrans({"？": "?", "⧸": "/", "⧹": "\\", "：": ":", "＊": "*", "＂": '"', "＜": "<", "＞": ">"})
+# sens inverse : tag -> nom de fichier sûr (Windows/Android/Syncthing)
+SAFE = str.maketrans({"?": "？", "/": "⧸", "\\": "⧹", ":": "：", "*": "＊", '"': "'", "<": "＜", ">": "＞", "|": "｜"})
 
 root = pathlib.Path(sys.argv[1])
 num_re = re.compile(r"^(\d+(?:-\d+)?) - (.*)$")
@@ -40,13 +44,15 @@ for f in sorted(root.rglob("*.opus")):
         artist = f.parent.parent.name
     m = num_re.match(f.stem)
     num, rest = (m.group(1), m.group(2)) if m else (None, f.stem)
-    t = clean(rest, artist)
+    t = clean(rest.translate(UNSAFE), artist)
+    cur = (a.get("title") or [""])[0]
+    fn = t.translate(SAFE)
+    tag = cur if cur and clean(cur, artist).translate(SAFE) == fn else t   # garde le vrai " du tag
     if f.parent.name == "Divers" and artist:          # Divers garde "Artiste - Titre"
-        new = f.with_name(f"{artist} - {t}.opus")
+        new = f.with_name(f"{artist.translate(SAFE)} - {fn}.opus")
     else:
-        new = f.with_name(f"{num} - {t}.opus" if num else f"{t}.opus")
-    tag = t.translate(UNSAFE)
-    if new == f and (a.get("title") or [""])[0] == tag:
+        new = f.with_name(f"{num} - {fn}.opus" if num else f"{fn}.opus")
+    if new == f and cur == tag:
         continue
     print(f"{f.name}\n  -> {new.name}")
     if dry: continue

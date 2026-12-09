@@ -160,7 +160,7 @@ binds {
 
     Mod+T                                               { spawn "foot"; }
     Mod+A                                               { spawn "firefox"; }
-    Mod+E                                               { spawn "foot" "yazi"; }
+    Mod+E                                               { spawn "thunar"; }
     Mod+C                                               { spawn "codium"; }
     Mod+Ctrl+S                                          { spawn-sh "scan.sh"; }
 

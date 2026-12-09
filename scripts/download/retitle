@@ -8,7 +8,8 @@ import sys, re
 from pathlib import Path
 from mutagen.oggopus import OggOpus
 
-d, tl = Path(sys.argv[1]).expanduser(), Path(sys.argv[2]).expanduser()
+d = Path(sys.argv[1]).expanduser()
+tl = Path(sys.argv[2]).expanduser() if len(sys.argv) > 2 else Path(__file__).resolve().parent / "retitles.txt"
 titles = [l.strip() for l in tl.read_text(encoding="utf-8").splitlines() if l.strip()]
 
 for f in sorted(d.glob("*.opus")):

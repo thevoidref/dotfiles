@@ -1,3 +1,44 @@
 #!/usr/bin/env bash
+ytmusic -m 5 -P -n -g "Post-Rock" -a "My Sleeping Karma" -A "Atma" "https://www.youtube.com/playlist?list=OLAK5uy_keHbK9IL0qgsFtReoeuge8tFLVXsx1V6M"
+ytmusic -m 5 -P -n -g "Post-Rock" -a "My Sleeping Karma" -A "Moksha" "https://www.youtube.com/playlist?list=OLAK5uy_ka4PoCGomwiTW2_XA43xWqWWTuUhx3KIk"
+ytmusic -m 5 -P -n -g "Post-Rock" -a "My Sleeping Karma" -A "Soma" "https://www.youtube.com/playlist?list=OLAK5uy_kuoX7qLVwI9p3omGWg8NZRVzjuCQHh3Ao"
+ytmusic -m 5 -P -n -g "Post-Rock" -a "My Sleeping Karma" -A "Tri" "https://www.youtube.com/playlist?list=OLAK5uy_mm45BGrCgzBei4C-sfDAItC_AM4AN9IW4"
+ytmusic -m 5 -P -n -g "Post-Rock" -a "My Sleeping Karma" -A "Satya" "https://www.youtube.com/playlist?list=OLAK5uy_kGXNSeG3lbR9xwSVqg2Ji76_i9iDkuHug"
+ytmusic -m 5 -P -n -g "Post-Rock" -a "My Sleeping Karma" -A "My Sleeping Karma" "https://www.youtube.com/playlist?list=OLAK5uy_l_nyDTGy4TugSRPErKqNFwaVLVLMRjEFM"
+ytmusic -m 5 -P -n -g "Post-Rock" -a "My Sleeping Karma" -A "Mela Ananda (Live)" "https://www.youtube.com/playlist?list=OLAK5uy_mnrCTZ6tKAtNuxdqSgfJ5HKzEiFVFSK20"
 
-ytmusic -a "Masashi Hamauzu" -A "Final Fantasy XIII OST" -S "(" -x '^.* - ' -g Games -P -n -N "https://music.youtube.com/playlist?list=OLAK5uy_mVPS-4XM_sVgQroZkZsFYvTzEuFqwHEIs"
+
+# God Is an Astronaut -> God Is An Astronaut https://www.youtube.com/channel/UC-bApZr7tuETL3Vc8zLYpbA
+ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "Embers" "https://www.youtube.com/playlist?list=OLAK5uy_nfJg2N8RsfpJNHbwlnMkKYhjhAy_JNOgw"
+ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "Somnia" "https://www.youtube.com/playlist?list=OLAK5uy_mCKRB0mQo2IuNcgm-2NZ7oOnV071dZTv0"
+ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "Ghost Tapes #10" "https://www.youtube.com/playlist?list=OLAK5uy_ktaoRv9Cnf3bo7XGvfd_dJg7NkfKT49rQ"
+ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "Epitaph" "https://www.youtube.com/playlist?list=OLAK5uy_mlnTmFU-_xEZtInr5aoWiRpfXHU3Sqko0"
+ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "Helios / Erebus" "https://www.youtube.com/playlist?list=OLAK5uy_kb7RC4gZcPqKpWR2NnS3mp41nMST5FWWQ"
+ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "Origins" "https://www.youtube.com/playlist?list=OLAK5uy_mJwJCayl_ctcbdlo7gNnhcsR7hzbLjdOk"
+ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "All Is Violent, All Is Bright" "https://www.youtube.com/playlist?list=OLAK5uy_nUH3l5xg0UJ0M2BjhL67tWfu7EIlhsVSM"
+ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "Age of the Fifth Sun" "https://www.youtube.com/playlist?list=OLAK5uy_m1VBAC8R0YnWBZPE3B3M9f9Bx8xvOetvI"
+ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "God Is an Astronaut" "https://www.youtube.com/playlist?list=OLAK5uy_nfYKsxgVOutV2YY7KxsY_E9MX4Rd3Vqgo"
+ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "Far from Refuge" "https://www.youtube.com/playlist?list=OLAK5uy_nV1cXUMqTswIOCBBBwHArCbXw6YfYAm0w"
+ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "A Moment of Stillness" "https://www.youtube.com/playlist?list=OLAK5uy_mZiDXHmEgSREDElCx5CMSWR6__B5i5PuU"
+ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "The End of the Beginning" "https://www.youtube.com/playlist?list=OLAK5uy_lSmjIx389ceZh-bQNG3d8O9XtDpbVwnnM"
+ytmusic -m 5 -P -n -g "Post-Rock" -a "God Is an Astronaut" -A "Live @ Hellfest" "https://www.youtube.com/playlist?list=OLAK5uy_lR4tpLGrsCTwtwxmSLFskxMkoObKsdi10"
+
+
+# Marilyn Manson -> Marilyn Manson https://www.youtube.com/channel/UCbirjI1K3MGu0-Y1gTBNR5w
+ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "One Assassination Under God - Chapter 2" "https://www.youtube.com/playlist?list=OLAK5uy_lhx1IOZSSAt1yy9Rd1GgubC4ALacY6cRU"
+ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "One Assassination Under God - Chapter 1" "https://www.youtube.com/playlist?list=OLAK5uy_lUJ8pWq7hOssWWNKAdTjEAN_E6VQkc7vg"
+ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Sweet Dreams Baby" "https://www.youtube.com/playlist?list=OLAK5uy_n1nlumIx7JroSjDH-iYzHfWKgLNeeB06M"
+ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Heaven Upside Down" "https://www.youtube.com/playlist?list=OLAK5uy_lwBDilby1uGNarFZJK9hMLvSu-GLR6Nwg"
+ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "The Pale Emperor" "https://www.youtube.com/playlist?list=OLAK5uy_lDzAgyVk4eFNGkw14HxRHuEykSIaFOupY"
+ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Born Villain" "https://www.youtube.com/playlist?list=OLAK5uy_lNoLuvJx0EuieEj4BmmDYzfbAO5hxgcug"
+ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Antichrist Superstar" "https://www.youtube.com/playlist?list=OLAK5uy_n87j-T-DatuAxzu4WuNAS6ettEFYnZJlQ"
+ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "EAT ME, DRINK ME" "https://www.youtube.com/playlist?list=OLAK5uy_n0T0X0KKYWIY0PXd-0KQHIyU74kvOaKoM"
+ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "The Golden Age Of Grotesque" "https://www.youtube.com/playlist?list=OLAK5uy_mqZWFVidK-vptwJiMdn6ORV8REkBeTgMg"
+ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Holy Wood" "https://www.youtube.com/playlist?list=OLAK5uy_kUl5EEUSy-yf8fdO4qP28t3WhKMYNqCdw"
+ytmusic -m 5 -P -n -g "Metal" -a "Marilyn Manson" -A "Mechanical Animals" "https://www.youtube.com/playlist?list=OLAK5uy_mK3V2-mBKPscUgDIXHtD2YN2gSKHSuBDI"
+
+ytmusic -Pn -g Metal -a "Mammoth Weed Wizard Bastard" -A "The Harvest" "https://www.youtube.com/playlist?list=OLAK5uy_nxzeBmOBTAFGqHacWsinoFtiWWaBZbJts"
+ytmusic -Pn -g Metal -a "Mammoth Weed Wizard Bastard" -A "Yn Ol I Annwn" "https://www.youtube.com/playlist?list=OLAK5uy_k-y3KzSYS6QRRtwTjOB7QQHcCrDsdqHnY"
+ytmusic -Pn -g Metal -a "Mammoth Weed Wizard Bastard" -A "Totems" "https://www.youtube.com/playlist?list=OLAK5uy_nqzHfKUMEWGJfkMclXUsz9xAI_aq7Vt6w"
+ytmusic -Pn -g Metal -a "Mammoth Weed Wizard Bastard" -s "Mammoth Weed Wizard Bastard - " -S " ft." -A "Y Proffwyd Dwyll" "https://www.youtube.com/playlist?list=OLAK5uy_m_g1U8yTtTRDpay5yPp69OTcD1E6g3ycQ"
+ytmusic -Pn -g Metal -a "Mammoth Weed Wizard Bastard" -A "Noeth Ac Anoeth" "https://www.youtube.com/playlist?list=OLAK5uy_mU_CkdgQIdtqH2iO_lgGog5sGNw3JTUtg"
