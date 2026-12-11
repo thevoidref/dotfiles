@@ -8,6 +8,7 @@ output "eDP-1" {
 workspace "L1"
 workspace "L2"
 workspace "L3"
+workspace "L4"
 
 window-rule {
     match at-startup=true app-id="^firefox$"
@@ -20,4 +21,9 @@ window-rule {
 window-rule {
     match at-startup=true app-id="^btop$"
     open-on-workspace "L3"
+}
+window-rule {
+    match at-startup=true app-id="^tauonmb$"
+    match at-startup=true app-id="^thunar$"
+    open-on-workspace "L4"
 }

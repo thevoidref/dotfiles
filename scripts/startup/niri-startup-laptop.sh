@@ -22,4 +22,4 @@ thunar ~/Music &
 tauon &
 
 sleep 5  # Avoid app taking focus
-niri msg action focus-workspace 4
+niri msg action focus-workspace 1

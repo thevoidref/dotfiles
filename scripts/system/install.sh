@@ -77,8 +77,8 @@ echo "  nix: /etc/nixos -> $NIXCFG"
 
 # 6. Dotfiles + niri host
 [[ -f "$NIRI/$host.kdl" ]] || die "$NIRI/$host.kdl missing."
-ln -sfn "$host.kdl" "$NIRI/host.kdl"
-echo "  niri: $host.kdl -> host.kdl"
+ln -sfn "$NIRI/$host.kdl" "$NIRI/host.kdl"
+echo "  niri: host.kdl -> $(readlink "$NIRI/host.kdl")"
 
 niri validate || die "niri validate failed."
 echo "Done: $machine. Reboot."
