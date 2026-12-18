@@ -1,0 +1,474 @@
+# Noctalia v5 — only non-default values.
+# GUI changes in ~/.local/state/noctalia/settings.toml override this file.
+config_version = 14
+
+[accessibility]
+ui_scale = 0.95
+
+[shell]
+font_family          = "Adwaita Sans"
+avatar_path          = "/home/void/.face"
+telemetry_enabled    = false
+clipboard_enabled    = true
+clipboard_auto_paste = "off"
+app_icon_color       = "on_surface"
+card_borders         = false
+popup_borders        = false
+
+[shell.panel]
+transparency_mode = "solid"
+control_center_placement = "floating"
+wallpaper_placement = "floating"
+session_placement = "floating"
+
+[shell.animation]
+enabled = true
+speed   = 1.5000000223517418
+
+[shell.shadow]
+direction = "down_right"
+
+[shell.screen_corners]
+enabled = true
+
+[shell.launcher]
+categories    = false
+sort_by_usage = false
+compact = true
+
+# Taken shortcuts : emo pan zzsession zzwin zzcalc 
+# w (wal) c (projects) a (pages) x (prompts) m (music)
+
+[shell.launcher.providers.calculator]
+prefix = "zzcalc"
+
+[shell.launcher.providers.windows]
+global = false
+prefix = "zzwin"
+
+[shell.launcher.providers.session]
+prefix = "zzsession"
+
+[shell.launcher.providers.wallpaper]
+prefix = "w"
+
+[shell.launcher.dmenu.entry.projects]
+command = "/home/void/.dotfiles/scripts/launcher/projects.fish"
+exec = "/home/void/.dotfiles/scripts/launcher/projects.fish {selection}"
+label = "Projects"
+prefix = "c"
+glyph = "code"
+global = false
+
+[shell.launcher.dmenu.entry.pages]
+command = "/home/void/.dotfiles/scripts/launcher/pages.fish"
+exec = "/home/void/.dotfiles/scripts/launcher/pages.fish {selection}"
+label = "Pages"
+prefix = "a"
+glyph = "world"
+global = false
+
+[shell.launcher.dmenu.entry.prompts]
+command = "/home/void/.dotfiles/scripts/launcher/prompts.fish"
+exec = "/home/void/.dotfiles/scripts/launcher/prompts.fish {selection}"
+label = "Prompts"
+prefix = "x"
+glyph = "clipboard"
+global = false
+
+[shell.launcher.dmenu.entry.music]
+command = "printf 'Play/Pause\nNext\nPrevious\n'; cd ~/Music && find . -mindepth 3 -maxdepth 3 -type d | sed 's|^\\./||' | sort"
+label = "Musique"
+prefix = "m"
+glyph = "music"
+global = false
+exec = "case \"{selection}\" in Play/Pause) playerctl -p tauon play-pause ;; Next) playerctl -p tauon next ;; Previous) playerctl -p tauon previous ;; *) setsid -f tauon ~/Music/\"{selection}\" ;; esac"
+
+# ── Session menu ──────────────────────────────────────────────
+
+[[shell.session.actions]]
+action = "lock"
+shortcut = "1"
+countdown_seconds = 2
+
+[[shell.session.actions]]
+action = "suspend"
+shortcut = "2"
+countdown_seconds = 2
+
+[[shell.session.actions]]
+action = "logout"
+shortcut = "3"
+countdown_seconds = 2
+
+[[shell.session.actions]]
+action = "reboot"
+shortcut = "4"
+countdown_seconds = 2
+
+[[shell.session.actions]]
+action = "shutdown"
+shortcut = "5"
+countdown_seconds = 2
+variant = "destructive"
+
+# ── Wallpaper ─────────────────────────────────────────────────
+[wallpaper]
+enabled             = true
+fill_mode           = "crop"
+directory           = "/home/void/Pictures/Wallpapers"
+transition          = ["honeycomb"]
+transition_duration = 1500
+edge_smoothness     = 0.05
+
+[wallpaper.automation]
+enabled          = false
+interval_seconds = 1800
+order            = "random"
+
+# ── Theme ─────────────────────────────────────────────────────
+
+[wallpaper.default]
+path = "/home/void/Pictures/Wallpapers/NonFree/Laptop/wallhaven-0p83ge_1920x1200.png"
+
+[wallpaper.last]
+path = "/home/void/Pictures/Wallpapers/NonFree/Laptop/wallhaven-0p83ge_1920x1200.png"
+
+[wallpaper.monitors.DP-1]
+path = "/home/void/Pictures/Wallpapers/NonFree/Laptop/wallhaven-0p83ge_1920x1200.png"
+
+[wallpaper.monitors.DP-2]
+path = "/home/void/Pictures/Wallpapers/NonFree/Laptop/wallhaven-0p83ge_1920x1200.png"
+[theme]
+mode             = "dark"
+source           = "wallpaper"
+wallpaper_scheme = "m3-tonal-spot"
+
+[theme.templates]
+enable_builtin_templates   = true
+builtin_ids                = [ "btop", "cava", "foot", "gtk3", "ghostty", "niri", "qt" ]
+enable_community_templates = true
+# verify names: noctalia theme --list-templates
+community_ids              = ["telegram", "yazi", "steam", "pywalfox", "starship", "discord", "code"]
+
+# ── Notifications / OSD ───────────────────────────────────────
+[notification]
+position                = "top_right"     # sous la cloche de la barre
+layer                   = "overlay"
+width                   = 380
+scale                   = 0.95
+background_opacity      = 0.96
+border                  = false           # cohérent avec card/popup_borders
+offset_x                = 10
+offset_y                = 6
+newest_on_edge          = true
+max_visible             = 4
+follow_focused_output   = true            # 2 écrans : toast là où tu regardes
+history_retention_hours = 168
+filter_order            = ["niri"]
+
+# Captures niri : toast court, pas d'historique, pas de double son
+[notification.filter.niri]
+enabled           = true
+match             = "niri"
+show_toast        = true
+save_history      = false
+play_sound        = false
+override_duration = 2500
+
+# ── Sons ──────────────────────────────────────────────────────
+[audio]
+enable_volume_sounds = true
+sound_volume         = 1
+enable_sounds        = true
+notification_sound = "~/.config/noctalia/SFX/notification.oga"
+# silence total notifs : enable_notification_sounds = false
+
+[osd]
+position           = "bottom_center"
+background_opacity = 0.95
+
+# ── Lock screen ───────────────────────────────────────────────
+[lockscreen]
+enabled        = true
+blur_intensity = 0.5
+tint_intensity = 0.05
+
+# ── Weather / location / night light ──────────────────────────
+[weather]
+enabled = true
+unit    = "celsius"
+effects = true
+
+[location]
+auto_locate = false
+address     = "Authume"
+
+[nightlight]
+enabled           = false
+temperature_day   = 6500
+temperature_night = 4080
+
+# ── Idle ──────────────────────────────────────────────────────
+[idle]
+pre_action_fade_seconds = 5.0
+behavior_order = ["screen-off", "lock", "suspend"]
+
+[idle.behavior.screen-off]
+enabled = true
+timeout = 600
+action  = "screen_off"
+
+[idle.behavior.lock]
+enabled = true
+timeout = 660
+action  = "lock"
+
+[idle.behavior.suspend]
+enabled = true
+timeout = 1800
+action  = "suspend"
+
+# ── Control center ────────────────────────────────────────────
+[[control_center.shortcuts]]
+type = "wifi"
+[[control_center.shortcuts]]
+type = "bluetooth"
+[[control_center.shortcuts]]
+type = "wallpaper"
+[[control_center.shortcuts]]
+type = "notification"
+[[control_center.shortcuts]]
+type = "power_profile"
+[[control_center.shortcuts]]
+type = "caffeine"
+
+[control_center.calendar]
+hide_past_events = true
+
+# ── Calendrier (Google) ───────────────────────────────────────
+# Connexion : Settings → Calendar → Accounts → perso → Save and Connect
+[calendar]
+enabled         = true
+refresh_minutes = 10
+dedupe_events   = true   # event présent dans les 2 → affiché 1 fois
+
+[calendar.account.perso]
+type      = "google"
+name      = "Perso"
+calendars = []
+color     = "#4C8BF5"
+
+[calendar.account.pro]
+type      = "google"
+name      = "Pro"
+calendars = []
+color     = "#E8A33D"
+
+[calendar.reminders]
+enabled              = true
+use_event_reminders  = true
+default_lead_minutes = 10
+all_day_digest_time  = "07:30"
+
+# ── Widgets bureau ────────────────────────────────────────────
+# Ajuster la position : noctalia msg desktop-widgets-edit
+[desktop_widgets]
+enabled        = true
+schema_version = 2
+widget_order   = ["agenda"]
+
+[desktop_widgets.widget.agenda]
+type   = "calendar"
+output = "DP-1"
+cx     = 360.0    # zone sombre bas-gauche
+cy     = 1150.0
+
+[desktop_widgets.widget.agenda.settings]
+show_events        = true
+show_week_numbers  = true
+background_color   = "surface"
+background_opacity = 0.84
+background_radius  = 14.0
+background_padding = 16.0
+
+# ── Hooks ─────────────────────────────────────────────────────
+[hooks]
+colors_changed     = "bash ~/.dotfiles/scripts/theme/starship-palette.sh"
+theme_mode_changed = "bash ~/.dotfiles/scripts/theme/starship-palette.sh"
+
+# ── Bar ───────────────────────────────────────────────────────
+# Îlots flottants : 15 capsules → 7. Fond sombre fumé, icônes teal.
+[bar.main]
+position           = "top"
+thickness          = 36
+background_opacity = 0.0
+radius             = 12
+margin_ends        = 0
+margin_edge        = 6
+padding            = 10
+widget_spacing     = 8
+font_scale         = 0.8
+font_family        = "Mona Sans Display"
+font_weight        = 600
+scale              = 1.05
+auto_hide          = false
+icon_color         = "primary"
+capsule            = true
+capsule_fill       = "surface"
+capsule_opacity    = 0.86
+capsule_thickness  = 0.82
+capsule_padding    = 9
+
+start  = ["group:nav"]
+center = ["clock"]
+end    = ["media", "group:sys", "tray", "notifications", "group:link", "group:sound", "battery", "session"]
+
+    [bar.main.dead_zone.actions]
+    middle = "settings-open"
+
+# Logo + workspaces dans un seul îlot
+[[bar.main.capsule_group]]
+id      = "nav"
+members = ["control-center", "workspaces"]
+
+# CPU visible, temp/ram/disque au survol
+[[bar.main.capsule_group]]
+id        = "sys"
+members   = ["ram", "cpu", "cpu-temp", "disk"]
+accordion = true
+
+[[bar.main.capsule_group]]
+id      = "link"
+members = ["network", "bluetooth"]
+
+# Volume visible, micro au survol
+[[bar.main.capsule_group]]
+id        = "sound"
+members   = ["volume", "microphone"]
+accordion = true
+
+# ── Bar widgets ───────────────────────────────────────────────
+[widget.clock]
+format         = "{:%H:%M  ·  %a %d %b}"
+tooltip_format = "{:%A %d %B %Y  ·  semaine %V}"
+
+    [widget.clock.actions]
+    left = "panel-toggle control-center calendar"
+
+[widget.cpu]
+type = "sysmon"
+stat = "cpu_usage"
+
+[widget.cpu-temp]
+type = "sysmon"
+stat = "cpu_temp"
+
+[widget.ram]
+type = "sysmon"
+stat = "ram_pct"
+
+[widget.disk]
+type = "sysmon"
+stat = "disk_used_pct"
+path = "/"
+
+# Pilules pures, actif allongé teal, urgent = rouge de l'œil
+[widget.workspaces]
+show_labels        = false
+pill_scale         = 0.62
+active_pill_size   = 2.6
+focused_color      = "primary"
+occupied_color     = "secondary"
+empty_color        = "surface_container"
+urgent_color       = "error"
+
+[widget.network]
+peek = true   # SSID au survol seulement
+
+[widget.notifications]
+hide_when_no_unread = true
+
+[widget.tray]
+drawer = true
+
+[widget.battery]
+display_mode = "graphic"
+
+[widget.microphone]
+type   = "volume"
+device = "input"
+
+[widget.media]
+artist_first       = true
+min_length         = 40
+max_length         = 200
+hide_album_art     = true
+title_scroll       = "on_hover"
+hide_when_no_media = true
+hide_when_idle     = true
+
+[lockscreen_widgets]
+enabled = false
+schema_version = 2
+widget_order = [ "lockscreen-login-box@DP-2", "lockscreen-login-box@DP-1" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1280.0
+    cy = 1258.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
+        background_color = "surface_variant"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-2"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "DP-2"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
+        background_color = "surface_variant"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+

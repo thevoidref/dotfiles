@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+# cleantitles — nettoie les titres des .opus d'un dossier (sous-dossiers inclus)
+#   "01 - 1000mods - Loose - Official Audio Release" -> "01 - Loose"
+#   nom de fichier + tag TITLE ; numéro -> tag TRACKNUMBER
+#   tag TITLE "1 - Loose" / "01 - Loose" -> "Loose"
+#
+# Usage : cleantitles [-n] DOSSIER      (-n : simulation, ne modifie rien)
+#   cleantitles ~/Music/Stoner/1000mods
+#   cleantitles ~/Music                  (toute la bibliothèque)
+#
+# Artiste retiré du début du titre = tag ARTIST, sinon dossier artiste (Genre/ARTISTE/Album).
+# Dans un dossier Divers, le nom de fichier garde "Artiste - Titre" (seul le tag TITLE est nettoyé).
+# Noms de fichiers compatibles Windows/Android/Syncthing : ? " : * < > | \ / -> ？ ' ： ＊ ＜ ＞ ｜ ⧹ ⧸
+# (le tag TITLE garde les vrais caractères).
+
+DRY=""; [[ ${1:-} == -n ]] && { DRY=1; shift; }
+[[ -d ${1:-} ]] || { sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//'; exit 1; }
+
+DRY=$DRY python3 - "$1" <<'PY'
+import os, sys, re, pathlib
+from mutagen.oggopus import OggOpus
+dry = bool(os.environ.get("DRY"))
+TAGS = r"official|lyrics?|audio|video|visuali[sz]er|clip|release|hq|hd|4k|remaster(ed)?"
+TRACK = re.compile(r"^\s*\d{1,3}\s*[-–—.]\s+")      # "1 - ", "01 - ", "2. "
+
+def clean(t, artist):
+    t = TRACK.sub("", t)             # "01 - 1000mods - X"
+    if artist:                       # "1000mods - X" / "B R I Q U E V I L L E - X" -> "X"
+        pat = r"\s*".join(map(re.escape, artist.replace(" ", "")))
+        t = re.sub(rf"(?i)^\s*{pat}\s*['\"‘“]\s*(.+?)\s*['\"’”](\s+(extract|from|taken|new|official|lyrics?|audio|video|clip|live)\b.*)?$", r"\1", t)
+        t = re.sub(rf"(?i)^\s*{pat}\s*[-–—:]\s*", "", t)
+    t = TRACK.sub("", t)             # "1000mods - 1 - X"
+    t = re.sub(r"(?i)[\(\[]\s*(official\s+)?live(\s+video)?\s*[\)\]]", "(Live)", t)
+    t = re.sub(rf"(?i)\s*[\(\[][^\)\]]*\b({TAGS})\b[^\)\]]*[\)\]]", "", t)   # (Official Audio Release)
+    t = re.sub(r"(?i)\s+[-–—]\s+(new\s+)?official\b.*$", "", t)                 # - Official Music Video
+    t = re.sub(r"\s*[|｜│].*$", "", t)                                          # | Napalm Records
+    t = re.sub(r"\[([^\]]*)\]", r"(\1)", t)              # [Excerpt] -> (Excerpt)
+    t = re.sub(r"\(\s+|\s+\)", lambda m: m.group().strip(), t)   # ( Cover ) -> (Cover)
+    return re.sub(r"\s+", " ", t).strip(" -–—")
+
+# yt-dlp remplace ? / : * " < > \ dans les noms de fichiers -> on les remet dans le tag
+UNSAFE = str.maketrans({"？": "?", "⧸": "/", "⧹": "\\", "：": ":", "＊": "*", "＂": '"', "＜": "<", "＞": ">"})
+# sens inverse : tag -> nom de fichier sûr (Windows/Android/Syncthing)
+SAFE = str.maketrans({"?": "？", "/": "⧸", "\\": "⧹", ":": "：", "*": "＊", '"': "'", "<": "＜", ">": "＞", "|": "｜"})
+
+root = pathlib.Path(sys.argv[1])
+num_re = re.compile(r"^(\d+(?:-\d+)?) - (.*)$")
+for f in sorted(root.rglob("*.opus")):
+    a = OggOpus(f)
+    artist = (a.get("artist") or [""])[0]
+    if not artist and len(f.relative_to(root).parts) >= 3:
+        artist = f.parent.parent.name
+    m = num_re.match(f.stem)
+    num, rest = (m.group(1), m.group(2)) if m else (None, f.stem)
+    t = clean(rest.translate(UNSAFE), artist)
+    cur = (a.get("title") or [""])[0]
+    fn = t.translate(SAFE)
+    cc = clean(cur, artist) if cur else ""
+    tag = cc if cc and cc.translate(SAFE) == fn else t   # garde le vrai " du tag, sans "1 - "
+    if f.parent.name == "Divers" and artist:          # Divers garde "Artiste - Titre"
+        new = f.with_name(f"{artist.translate(SAFE)} - {fn}.opus")
+    else:
+        new = f.with_name(f"{num} - {fn}.opus" if num else f"{fn}.opus")
+    if new == f and cur == tag:
+        continue
+    print(f"{f.name}\n  -> {new.name}" + (f"\n  TITLE: {cur!r} -> {tag!r}" if cur != tag else ""))
+    if dry: continue
+    a["TITLE"] = [tag]
+    if num and "-" not in num: a["TRACKNUMBER"] = [str(int(num))]
+    a.save()
+    if new != f:
+        if new.exists(): print("  SAUTÉ (existe déjà)")
+        else: f.rename(new)
+PY

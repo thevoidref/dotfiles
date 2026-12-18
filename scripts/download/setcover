@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# setcover — met la même pochette dans tous les .opus d'un dossier (sous-dossiers inclus)
+#
+# Usage : setcover [-q] DOSSIER SOURCE
+#   SOURCE : playlist YouTube  -> miniature de la playlist
+#            vidéo YouTube     -> miniature de la vidéo
+#            URL d'image       -> l'image
+#            fichier local     -> l'image
+#   -q     : recadre en carré (centre)
+#
+# Exemples :
+#   setcover ~/Music/Stoner/Monkey3/Sphere "https://youtube.com/playlist?list=..."
+#   setcover -q ~/Music/Games/"Dragon Quest VIII OST" "https://youtu.be/xxxx"
+#   setcover ~/Music/Games/"Dragon Quest VIII OST" "https://m.media-amazon.com/images/I/xxx.jpg"
+#   setcover ~/Music/Metal/Hippotraktor ~/Images/cover.png
+
+set -euo pipefail
+
+usage() { sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
+
+SQUARE=""
+while getopts "qh" opt; do
+  case $opt in
+    q) SQUARE=1 ;;
+    h) usage ;;
+    *) usage 1 ;;
+  esac
+done
+shift $((OPTIND - 1))
+[[ $# -eq 2 ]] || usage 1
+DIR=${1%/}; SRC=$2
+[[ -d $DIR ]] || { echo "Dossier introuvable : $DIR" >&2; exit 1; }
+
+YTDLP="$(dirname "$(readlink -f "$0")")/yt-dlp"
+TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
+
+# 1. Récupère l'image brute dans $TMP
+case $SRC in
+  *youtube.com*list=*|*youtu.be*list=*)
+    "$YTDLP" --flat-playlist --skip-download --write-thumbnail \
+      -o "pl_thumbnail:$TMP/raw.%(ext)s" "$SRC" >/dev/null ;;
+  *youtube.com*|*youtu.be*)
+    "$YTDLP" --no-playlist --skip-download --write-thumbnail \
+      -o "thumbnail:$TMP/raw.%(ext)s" "$SRC" >/dev/null ;;
+  http://*|https://*)
+    curl -fsSL "$SRC" -o "$TMP/raw" ;;
+  *)
+    cp "$SRC" "$TMP/raw" ;;
+esac
+RAW=$(ls "$TMP"/raw* 2>/dev/null | head -1)
+[[ -n $RAW ]] || { echo "Pas d'image récupérée depuis : $SRC" >&2; exit 1; }
+
+# 2. Convertit en JPEG (+ carré si -q) -> DIR/cover.jpg
+VF=()
+[[ -n $SQUARE ]] && VF=(-vf "crop='min(iw,ih)':'min(iw,ih)'")
+ffmpeg -loglevel error -y -i "$RAW" -frames:v 1 -q:v 1 "${VF[@]}" "$TMP/cover.jpg"
+cp "$TMP/cover.jpg" "$DIR/cover.jpg"
+
+# 3. Intègre dans tous les .opus
+python3 - "$DIR" <<'PY'
+import sys, base64, pathlib
+from mutagen.oggopus import OggOpus
+from mutagen.flac import Picture
+root = pathlib.Path(sys.argv[1])
+p = Picture(); p.type = 3; p.mime = "image/jpeg"
+p.data = (root / "cover.jpg").read_bytes()
+b = base64.b64encode(p.write()).decode()
+n = 0
+for f in sorted(root.rglob("*.opus")):
+    a = OggOpus(f); a["METADATA_BLOCK_PICTURE"] = [b]; a.save(); n += 1
+print(f"Pochette mise dans {n} fichier(s) → {root}")
+PY

@@ -1,0 +1,29 @@
+# Secrets
+.ssh/
+*.pem
+*.key
+id_*
+.env
+.env.*
+*secret*
+*token*
+.netrc
+.git-credentials
+
+# Private
+strings/
+.mozilla/startpage-main/makima.jpg
+
+# Archives / noise
+*.zip
+*.tar*
+.DS_Store
+*.swp
+*~
+*.patch
+
+# Generated per machine (Noctalia)
+.config/niri/noctalia.kdl
+.config/starship.toml
+scripts/download/yt-dlp
+scripts/download/yt-dlp

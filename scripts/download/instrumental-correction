@@ -1,0 +1,7 @@
+cd ~/Music/Metal/"An Abstract Illusion" && mv "Woe (Instrumental Version)" "Woe (Instrumental)" && python3 - <<'PY'
+import pathlib
+from mutagen.oggopus import OggOpus
+d = pathlib.Path("Woe (Instrumental)")
+for f in d.glob("*.opus"):
+    a = OggOpus(f); a["ALBUM"] = [d.name]; a.save()
+PY

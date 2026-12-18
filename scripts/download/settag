@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# settag DIR TAG VALUE — modifie un tag sur tous les .opus de DIR (sous-dossiers inclus)
+# ex : settag ~/Music/Games/"Dragon Quest VIII OST" ALBUM "Dragon Quest VIII OST"
+#
+# Tags utiles :
+#   TITLE        titre du morceau
+#   ARTIST       artiste du morceau
+#   ALBUMARTIST  artiste de l'album (regroupe l'album dans le lecteur)
+#   ALBUM        nom de l'album
+#   GENRE        style
+#   DATE         année, ex : 2021
+#   TRACKNUMBER  numéro de piste
+#   DISCNUMBER   numéro de disque
+#   COMMENT      commentaire libre
+python3 - "$@" <<'PY'
+import sys, pathlib
+from mutagen.oggopus import OggOpus
+root, tag, val = sys.argv[1:4]
+for f in sorted(pathlib.Path(root).rglob("*.opus")):
+    a = OggOpus(f); a[tag] = [val]; a.save(); print("ok", f.relative_to(root))
+PY
