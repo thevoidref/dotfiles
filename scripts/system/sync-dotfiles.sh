@@ -23,6 +23,7 @@ done < <(find "$DOTFILES" -type f \
   -not -path "$DOTFILES/strings/*" \
   -not -name "README.md" \
   -not -name ".gitignore" \
+  -not -name "*.patch" \
   -print0)
 
 # Purge: dead links to dotfiles, then empty dirs in .config
